@@ -1,0 +1,26 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (4.5s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (1.5s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (408.9s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (61.3s)
+[train] fitting two-stage models per horizon ...
+        train rows: 845,248  val rows: 11,240
+        week1: binary best_iter=109 binary_acc=0.877 (in 143s)  severity n_train=344,926 best_iter=36 (in 213s) -> combined val_MAE_median=0.3179  val_MAE_mean=0.3800
+        week2: binary best_iter=109 binary_acc=0.879 (in 143s)  severity n_train=344,422 best_iter=33 (in 235s) -> combined val_MAE_median=0.3026  val_MAE_mean=0.3751
+        week3: binary best_iter=83 binary_acc=0.882 (in 147s)  severity n_train=344,828 best_iter=35 (in 225s) -> combined val_MAE_median=0.2888  val_MAE_mean=0.3929
+        week4: binary best_iter=82 binary_acc=0.885 (in 117s)  severity n_train=344,196 best_iter=27 (in 178s) -> combined val_MAE_median=0.2804  val_MAE_mean=0.4081
+        week5: binary best_iter=76 binary_acc=0.867 (in 114s)  severity n_train=344,524 best_iter=30 (in 167s) -> combined val_MAE_median=0.2974  val_MAE_mean=0.4328
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v9_median.csv  week1 mean=1.320 std=1.128 frac_zero=0.256 frac_gt_1=0.384
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v9_mean.csv  week1 mean=1.458 std=0.919 frac_zero=0.000 frac_gt_1=0.655
+  copied submission_v9_median.csv -> submission.csv
+[done] total runtime: 2241.6s

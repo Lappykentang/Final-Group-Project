@@ -1,0 +1,49 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (3.5s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (1.3s)
+[samples] building training samples (V6 features) ...
+[samples] 860,984 samples, 347 features  (342.0s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (50.4s)
+[train] split: train rows=845,248  val rows=11,240
+
+[train seed=7] fitting multi-class LightGBM per horizon ...
+    seed=7 week1: best_iter=73  val_MAE_median=0.3124  (496.3s)
+    seed=7 week2: best_iter=83  val_MAE_median=0.2951  (518.5s)
+    seed=7 week3: best_iter=62  val_MAE_median=0.2867  (481.5s)
+    seed=7 week4: best_iter=66  val_MAE_median=0.2912  (487.4s)
+    seed=7 week5: best_iter=58  val_MAE_median=0.3007  (465.7s)
+
+[train seed=42] fitting multi-class LightGBM per horizon ...
+    seed=42 week1: best_iter=64  val_MAE_median=0.3067  (479.0s)
+    seed=42 week2: best_iter=91  val_MAE_median=0.2972  (542.5s)
+    seed=42 week3: best_iter=62  val_MAE_median=0.2842  (480.9s)
+    seed=42 week4: best_iter=60  val_MAE_median=0.2891  (471.5s)
+    seed=42 week5: best_iter=65  val_MAE_median=0.3065  (477.2s)
+
+[train seed=123] fitting multi-class LightGBM per horizon ...
+    seed=123 week1: best_iter=67  val_MAE_median=0.3106  (484.0s)
+    seed=123 week2: best_iter=71  val_MAE_median=0.2938  (496.0s)
+    seed=123 week3: best_iter=59  val_MAE_median=0.2870  (473.7s)
+    seed=123 week4: best_iter=58  val_MAE_median=0.2875  (477.5s)
+    seed=123 week5: best_iter=62  val_MAE_median=0.3067  (473.6s)
+
+[ensemble] averaging seed probabilities on val and test ...
+  ensemble week1: val_MAE_median=0.3086  val_MAE_mean=0.3790
+  ensemble week2: val_MAE_median=0.2946  val_MAE_mean=0.3673
+  ensemble week3: val_MAE_median=0.2859  val_MAE_mean=0.3929
+  ensemble week4: val_MAE_median=0.2881  val_MAE_mean=0.4039
+  ensemble week5: val_MAE_median=0.3036  val_MAE_mean=0.4241
+  macro avg val MAE: median=0.2962  mean=0.3934
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v8_median.csv  week1 mean=1.328 std=1.178 frac_zero=0.264 frac_gt_1=0.368
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v8_mean.csv  week1 mean=1.431 std=0.959 frac_zero=0.000 frac_gt_1=0.625
+  copied submission_v8_median.csv -> submission.csv
+[done] total runtime: 7784.0s

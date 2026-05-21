@@ -1,0 +1,28 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (3.4s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (1.3s)
+[samples] building training samples (integer-class targets) ...
+[samples] 860,984 samples, 347 features  (376.7s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (54.5s)
+[train] fitting multiclass LightGBM, one per horizon ...
+        train rows: 845,248  val rows: 11,240
+        week1: best_iter=64  val_MAE_mean=0.3806  val_MAE_median=0.3067  (457.1s)
+        week2: best_iter=91  val_MAE_mean=0.3664  val_MAE_median=0.2972  (492.9s)
+        week3: best_iter=62  val_MAE_mean=0.3917  val_MAE_median=0.2842  (442.8s)
+        week4: best_iter=60  val_MAE_mean=0.4059  val_MAE_median=0.2891  (434.7s)
+        week5: best_iter=65  val_MAE_mean=0.4246  val_MAE_median=0.3065  (446.1s)
+[train] macro avg val MAE: mean=0.3939  median=0.2967
+[predict] generating multiclass predictions ...
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v6_mean.csv  week1 mean=1.421 std=0.951 frac_zero=0.000
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v6_median.csv  week1 mean=1.329 std=1.181 frac_zero=0.264
+  copied submission_v6_mean.csv -> submission.csv
+[done] total runtime: 2785.5s

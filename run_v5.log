@@ -1,0 +1,40 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[anchor] computing per-(region, month) Q75 ...
+         26,976 (region, month) bins  (0.6s)
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (3.9s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (1.6s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (358.1s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (50.4s)
+[train] fitting V5 ensemble (2 objectives per horizon) ...
+        train rows: 845,248  val rows: 11,240
+        [l1] week1: best_iter=356  val_MAE=0.5121  (208.1s)
+        [l1] week2: best_iter=406  val_MAE=0.5008  (222.2s)
+        [l1] week3: best_iter=305  val_MAE=0.5071  (194.4s)
+        [l1] week4: best_iter=287  val_MAE=0.5017  (192.9s)
+        [l1] week5: best_iter=299  val_MAE=0.5059  (188.1s)
+        [l1] macro avg val MAE = 0.5055
+        [q065] week1: best_iter=435  val_MAE=0.5229  (268.5s)
+        [q065] week2: best_iter=527  val_MAE=0.5203  (287.2s)
+        [q065] week3: best_iter=446  val_MAE=0.5403  (264.7s)
+        [q065] week4: best_iter=356  val_MAE=0.5469  (232.0s)
+        [q065] week5: best_iter=395  val_MAE=0.5598  (239.0s)
+        [q065] macro avg val MAE = 0.5381
+[predict] generating ensemble predictions ...
+[predict] wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission.csv  (2,248 rows)
+    distribution stats:
+      pred_week1: mean=1.530 std=1.015 frac_zero=0.021 frac_gt_1=0.653 frac_gt_2=0.310
+      pred_week2: mean=1.491 std=1.005 frac_zero=0.021 frac_gt_1=0.635 frac_gt_2=0.296
+      pred_week3: mean=1.447 std=1.027 frac_zero=0.021 frac_gt_1=0.599 frac_gt_2=0.292
+      pred_week4: mean=1.442 std=1.013 frac_zero=0.017 frac_gt_1=0.617 frac_gt_2=0.281
+      pred_week5: mean=1.395 std=1.023 frac_zero=0.021 frac_gt_1=0.584 frac_gt_2=0.271
+[done] total runtime: 2791.4s

@@ -1,0 +1,32 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[priors] computing per-(region, month) medians ...
+          26,976 (region, month) bins  (0.4s)
+[climatology] per-(region, month) weather + score means
+              26,976 rows  (1.9s)
+[samples] building training samples (median-residual) ...
+[samples] 860,984 samples, 282 features  (279.7s)
+[samples] building test features ...
+[samples] 2,248 test rows, 282 features  (42.7s)
+[train] fitting median-residual models ...
+        train rows: 843,000  val rows: 17,984
+        week1: best_iter=252  val_MAE_base=0.5302  val_MAE_v4=0.4151  (73.0s)
+        week2: best_iter=416  val_MAE_base=0.5068  val_MAE_v4=0.4033  (101.9s)
+        week3: best_iter=253  val_MAE_base=0.4955  val_MAE_v4=0.4039  (74.1s)
+        week4: best_iter=172  val_MAE_base=0.4734  val_MAE_v4=0.3991  (61.0s)
+        week5: best_iter=173  val_MAE_base=0.4660  val_MAE_v4=0.4018  (62.1s)
+[train] macro avg: base=0.4944  v4=0.4046
+[predict] generating predictions ...
+[predict] wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission.csv  (2,248 rows)
+    distribution stats:
+      pred_week1: mean=0.911 std=0.637 frac_zero=0.048 frac_gt_1=0.257
+      pred_week2: mean=0.897 std=0.634 frac_zero=0.044 frac_gt_1=0.243
+      pred_week3: mean=0.881 std=0.649 frac_zero=0.046 frac_gt_1=0.238
+      pred_week4: mean=0.859 std=0.648 frac_zero=0.049 frac_gt_1=0.236
+      pred_week5: mean=0.816 std=0.665 frac_zero=0.050 frac_gt_1=0.233
+[done] total runtime: 736.3s

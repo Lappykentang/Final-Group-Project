@@ -1,0 +1,23 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: starting with 12,319,040 rows
+        clean rows: 12,319,040  regions: 2,248
+[clean] test: starting with 204,568 rows
+        clean rows: 204,568  regions: 2,248
+[stats] region-level score stats for 2,248 regions
+[samples] building training samples ...
+[samples] 431,616 samples, 231 features  (121.1s)
+[samples] building test features ...
+[samples] 2,248 test rows  (41.8s)
+[train] fitting one model per horizon ...
+        train rows: 346,192   val rows: 85,424
+        week1: best_iter=30  val_MAE=0.5022  (24.0s)
+        week2: best_iter=24  val_MAE=0.5072  (27.9s)
+        week3: best_iter=23  val_MAE=0.5195  (84.6s)
+        week4: best_iter=23  val_MAE=0.5364  (27.1s)
+        week5: best_iter=19  val_MAE=0.5476  (36.2s)
+[train] macro-avg val MAE = 0.5226
+[predict] generating predictions ...
+[predict] wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission.csv  (2,248 rows)
+[done] total runtime: 432.3s

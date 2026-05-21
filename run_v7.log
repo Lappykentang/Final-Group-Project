@@ -1,0 +1,31 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (4.1s)
+[lt-3y] computing per-region 3-year drought memory ...
+        2,248 regions  (1.5s)
+[lt-15y] computing per-region full-history drought signature ...
+        2,248 regions  (1.9s)
+[samples] building training samples ...
+[samples] 860,984 samples, 363 features  (439.5s)
+[samples] building test features ...
+[samples] 2,248 test rows, 363 features  (50.8s)
+[train] fitting class-weighted multiclass LightGBM ...
+        train rows: 845,248  val rows: 11,240
+        class weights = [0.3397752 0.6257054 0.7992391 1.0046077 1.3147452 1.9159274]
+        week1: best_iter=108  val_MAE_mean=0.4159  val_MAE_median=0.3277  (588.4s)
+        week2: best_iter=109  val_MAE_mean=0.4148  val_MAE_median=0.3162  (593.0s)
+        week3: best_iter=244  val_MAE_mean=0.4107  val_MAE_median=0.3296  (957.4s)
+        week4: best_iter=139  val_MAE_mean=0.4471  val_MAE_median=0.3325  (698.2s)
+        week5: best_iter=72  val_MAE_mean=0.5259  val_MAE_median=0.3549  (550.6s)
+[train] macro avg val MAE: mean=0.4429  median=0.3322
+[predict] generating multiclass predictions ...
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v7_mean.csv  week1 mean=1.706 std=1.059 frac_zero=0.000 frac_gt_1=0.704
+  wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission_v7_median.csv  week1 mean=1.684 std=1.276 frac_zero=0.177 frac_gt_1=0.488
+  copied submission_v7_median.csv -> submission.csv
+[done] total runtime: 3960.7s

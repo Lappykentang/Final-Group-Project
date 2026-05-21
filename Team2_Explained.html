@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team 2 — The Story in Plain English</title>
+<style>
+:root{
+  --primary:#B85042; --cream:#F2EDE2; --dark:#3D2817;
+  --sage:#A7BEAE; --muted:#6B5D4F; --light-cream:#FAF6EF;
+  --good:#3C6E4C; --bad:#A14444; --hl:#FFE9A8;
+}
+*{box-sizing:border-box}
+body{
+  font-family:'Georgia','Cambria',serif; color:var(--dark);
+  background:var(--light-cream); margin:0; padding:0;
+  line-height:1.7;
+}
+.wrap{max-width:920px; margin:0 auto; padding:48px 28px}
+header{
+  text-align:center; padding:48px 20px; background:var(--dark);
+  color:var(--cream); margin:-48px -28px 36px -28px; border-radius:0 0 24px 24px;
+}
+header h1{margin:0; font-size:32px; letter-spacing:0.5px}
+header .sub{font-size:16px; opacity:0.85; margin-top:8px; font-style:italic}
+header .tag{
+  display:inline-block; margin-top:14px; padding:6px 16px;
+  background:var(--primary); border-radius:20px; font-size:13px;
+  letter-spacing:1px; text-transform:uppercase; font-family:'Trebuchet MS',sans-serif;
+}
+h2{
+  color:var(--primary); font-size:24px; margin-top:48px;
+  border-bottom:3px solid var(--primary); padding-bottom:8px;
+}
+h3{color:var(--dark); font-size:18px; margin-top:28px}
+p{margin:14px 0}
+.lead{font-size:18px; color:var(--muted); font-style:italic; text-align:center; margin:24px 0}
+
+.toc{
+  background:white; border:2px solid var(--cream);
+  padding:20px 28px; border-radius:12px; margin:32px 0;
+}
+.toc h3{margin-top:0; color:var(--primary); font-size:15px; text-transform:uppercase; letter-spacing:1px}
+.toc ol{margin:0; padding-left:24px}
+.toc li{margin:6px 0; font-family:'Trebuchet MS',sans-serif}
+.toc a{color:var(--dark); text-decoration:none}
+.toc a:hover{color:var(--primary); text-decoration:underline}
+
+.section{
+  background:white; padding:32px 36px; border-radius:16px;
+  margin:32px 0; box-shadow:0 2px 8px rgba(61,40,23,0.06);
+}
+.example{
+  background:var(--cream); padding:20px 24px; border-radius:10px;
+  border-left:5px solid var(--sage); margin:20px 0;
+}
+.example h4{margin:0 0 8px 0; color:var(--good); font-family:'Trebuchet MS',sans-serif;
+  font-size:13px; text-transform:uppercase; letter-spacing:1px}
+.callout{
+  background:var(--primary); color:white; padding:22px 26px;
+  border-radius:10px; margin:24px 0; font-size:16px;
+}
+.callout strong{display:block; font-size:14px; text-transform:uppercase;
+  letter-spacing:1.5px; margin-bottom:8px; opacity:0.85}
+.warn{
+  background:#FFF4E6; border-left:5px solid #D88B2A;
+  padding:16px 22px; border-radius:8px; margin:20px 0;
+}
+.warn strong{color:#A86518; display:block; margin-bottom:4px}
+
+svg{display:block; margin:24px auto; max-width:100%; height:auto}
+.svg-caption{text-align:center; font-style:italic; color:var(--muted); font-size:14px; margin-top:-8px}
+
+.kv{display:grid; grid-template-columns:140px 1fr; gap:8px 16px; margin:16px 0}
+.kv dt{font-weight:bold; color:var(--primary); font-family:'Trebuchet MS',sans-serif; font-size:14px}
+.kv dd{margin:0}
+
+.formula{
+  background:#F0F0F0; padding:16px 22px; font-family:'Courier New',monospace;
+  border-radius:8px; margin:16px 0; font-size:15px; line-height:1.8;
+}
+.formula .hl{background:var(--hl); padding:2px 6px; border-radius:3px}
+
+.q{font-weight:bold; color:#1F4E79; margin-top:18px}
+.a{margin-top:4px; margin-left:16px}
+
+.compare{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0}
+.compare > div{padding:18px; border-radius:10px}
+.compare .before{background:#FCE9E6; border-left:4px solid var(--bad)}
+.compare .after {background:#E8F3EA; border-left:4px solid var(--good)}
+.compare h4{margin:0 0 8px 0; font-size:13px; text-transform:uppercase;
+  letter-spacing:1px; font-family:'Trebuchet MS',sans-serif}
+.compare .before h4{color:var(--bad)}
+.compare .after  h4{color:var(--good)}
+
+.metric-pill{
+  display:inline-block; background:var(--dark); color:var(--cream);
+  padding:4px 12px; border-radius:14px; font-family:'Courier New',monospace;
+  font-size:14px; margin:2px 4px;
+}
+.metric-pill.good{background:var(--good)}
+.metric-pill.bad{background:var(--bad)}
+
+footer{text-align:center; padding:32px 20px; color:var(--muted); font-style:italic; font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <h1>The Story in Plain English</h1>
+  <div class="sub">How Team 2 went from a stuck 0.90 to breaking Baseline 2</div>
+  <div class="tag">Drought Severity Prediction · Data Mining 2026</div>
+</header>
+
+<p class="lead">This document explains what we did — with pictures, examples, and as little jargon as possible. Read it in 10 minutes; share it with anyone on the team.</p>
+
+<div class="toc">
+  <h3>What's in this document</h3>
+  <ol>
+    <li><a href="#problem">The problem we're solving</a></li>
+    <li><a href="#data">What the data looks like</a></li>
+    <li><a href="#wall">The 0.90 wall (and why)</a></li>
+    <li><a href="#pivot">The pivot: asking a different question</a></li>
+    <li><a href="#decomp">The decomposition: two specialists instead of one</a></li>
+    <li><a href="#ensemble">The diversification: many models, less error</a></li>
+    <li><a href="#results">Where we are today</a></li>
+    <li><a href="#qa">Common questions</a></li>
+  </ol>
+</div>
+
+<!-- ============================== SECTION 1 ============================== -->
+<section class="section" id="problem">
+<h2>1 · The problem we're solving</h2>
+
+<p>For each of <strong>2,248 regions</strong> in the United States, predict the drought severity score — an integer from <strong>0 (no drought)</strong> to <strong>5 (extreme drought)</strong> — at <strong>5 future weekly time points</strong>: 1 week ahead, 2 weeks ahead, … up to 5 weeks ahead.</p>
+
+<p>The scoring metric is <strong>Mean Absolute Error (MAE)</strong>: how far off we are on average. Lower is better.</p>
+
+<div class="example">
+<h4>A simple example</h4>
+<p>Say the true drought scores for one region across 5 weeks are: <strong>[2, 3, 3, 2, 1]</strong>.</p>
+<p>If we predict <strong>[1, 2, 3, 2, 0]</strong>, the absolute errors are <strong>[1, 1, 0, 0, 1]</strong>, and our MAE is <strong>0.6</strong>.</p>
+<p>Now do that for 2,248 regions × 5 weeks = <strong>11,240 predictions</strong>, and the average error across all of them is our final score.</p>
+</div>
+
+<div class="callout">
+<strong>The bar to beat</strong>
+Baseline 2 sits at MAE = <span class="metric-pill">0.8623</span>. Our current best (V9) is <span class="metric-pill good">0.8671</span> — just 0.0048 above the baseline. V10's leaderboard result is pending.
+</div>
+</section>
+
+<!-- ============================== SECTION 2 ============================== -->
+<section class="section" id="data">
+<h2>2 · What the data looks like</h2>
+
+<p>We have 12.3 million rows of daily weather data — temperature, rainfall, humidity, wind, and 10 other channels — across 15 years for each region. The drought score is published <em>once a week</em>, so most rows are blank for the target.</p>
+
+<p>Here's what makes the data tricky: <strong>about 60% of all drought scores are zero</strong>. That heavy class imbalance shapes everything that follows.</p>
+
+<!-- SVG: drought score distribution -->
+<svg viewBox="0 0 600 240" width="600">
+  <!-- Y axis -->
+  <line x1="60" y1="20" x2="60" y2="190" stroke="#3D2817" stroke-width="1"/>
+  <line x1="60" y1="190" x2="580" y2="190" stroke="#3D2817" stroke-width="1"/>
+  <!-- Labels -->
+  <text x="20" y="195" font-size="12" font-family="Trebuchet MS" fill="#6B5D4F">0%</text>
+  <text x="14" y="100" font-size="12" font-family="Trebuchet MS" fill="#6B5D4F">30%</text>
+  <text x="14" y="30" font-size="12" font-family="Trebuchet MS" fill="#6B5D4F">60%</text>
+  <!-- Bars: 60, 14, 11, 8, 5, 2 percent -->
+  <!-- Bar width 60, gap 20, baseline y=190 -->
+  <rect x="90"  y="50"  width="60" height="140" fill="#B85042"/>
+  <rect x="170" y="158" width="60" height="32"  fill="#A7BEAE"/>
+  <rect x="250" y="164" width="60" height="26"  fill="#A7BEAE"/>
+  <rect x="330" y="171" width="60" height="19"  fill="#A7BEAE"/>
+  <rect x="410" y="178" width="60" height="12"  fill="#A7BEAE"/>
+  <rect x="490" y="185" width="60" height="5"   fill="#A7BEAE"/>
+  <!-- Bar value labels -->
+  <text x="120" y="45"  font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">60%</text>
+  <text x="200" y="153" font-size="11" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">14%</text>
+  <text x="280" y="159" font-size="11" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">11%</text>
+  <text x="360" y="166" font-size="11" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">8%</text>
+  <text x="440" y="173" font-size="11" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">5%</text>
+  <text x="520" y="180" font-size="11" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">2%</text>
+  <!-- X axis labels -->
+  <text x="120" y="210" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0</text>
+  <text x="200" y="210" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">1</text>
+  <text x="280" y="210" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">2</text>
+  <text x="360" y="210" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">3</text>
+  <text x="440" y="210" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">4</text>
+  <text x="520" y="210" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">5</text>
+  <text x="320" y="232" font-size="13" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">drought severity score</text>
+</svg>
+<div class="svg-caption">Approximate distribution of drought scores in our training data.</div>
+
+<div class="example">
+<h4>Why "always predict zero" almost works</h4>
+<p>If 60% of the answers are zero, a stupid model that just predicts zero everywhere actually gets MAE around 0.84 — not great, but not catastrophic. <strong>This is the trap</strong>: any model that learns to be too cautious about predicting drought will look fine on its own evaluation but fail when the real test set has more drought events than the training set.</p>
+</div>
+
+<h3>How we build training samples</h3>
+<p>For each prediction, we take a <strong>91-day window</strong> of daily weather data and squeeze it into <strong>347 features</strong>:</p>
+
+<ul>
+  <li><strong>Rolling statistics</strong> on each weather channel — averages over 7, 14, 30, 60, 91 days; standard deviations; max/min values; trends.</li>
+  <li><strong>Seasonal benchmarks</strong> — how does this region's current weather compare to its own historical average for this month?</li>
+  <li><strong>Drought physics</strong> — vapor pressure deficit, potential evapotranspiration, water balance, standardised precipitation index.</li>
+  <li><strong>Regional history</strong> — long-term mean/max drought score, longest drought streak, most recent observed score.</li>
+  <li><strong>Calendar features</strong> — month, day of year, how many weeks ahead we're predicting.</li>
+</ul>
+
+<p>That's 347 numbers per training sample. We get about <strong>860,000 training samples</strong> from the full dataset.</p>
+</section>
+
+<!-- ============================== SECTION 3 ============================== -->
+<section class="section" id="wall">
+<h2>3 · The 0.90 wall (and why)</h2>
+
+<p>Our first five versions all used the same kind of model — a gradient boosting tree — with the same training setup: it learned to minimise <strong>absolute error</strong> directly. Every version added more features. Every version got stuck around <strong>0.90</strong>.</p>
+
+<!-- SVG: leaderboard progression bars showing the wall -->
+<svg viewBox="0 0 600 280" width="600">
+  <!-- Y axis labels -->
+  <line x1="60" y1="40" x2="60" y2="230" stroke="#3D2817" stroke-width="1"/>
+  <line x1="60" y1="230" x2="560" y2="230" stroke="#3D2817" stroke-width="1"/>
+  <text x="20" y="48"  font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.95</text>
+  <text x="20" y="135" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.90</text>
+  <text x="20" y="234" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.85</text>
+  <!-- Grid line at 0.90 -->
+  <line x1="60" y1="135" x2="560" y2="135" stroke="#B85042" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+  <text x="565" y="139" font-size="10" font-family="Trebuchet MS" fill="#B85042">the wall</text>
+  <!-- bars: V1=0.904, V2=0.919, V3=0.903, V5=0.929 (worse).
+       scale: y_score = 230 - (score - 0.85)/0.10 * 190
+       V1 (0.904): y = 230 - 0.54*190 = 127.4
+       V2 (0.919): y = 230 - 0.69*190 = 99
+       V3 (0.903): y = 230 - 0.53*190 = 129.3
+       V5 (0.929): y = 230 - 0.79*190 = 79.9 -->
+  <rect x="90"  y="127.4" width="80" height="102.6" fill="#A7BEAE" opacity="0.85"/>
+  <rect x="200" y="99"    width="80" height="131"   fill="#A7BEAE" opacity="0.85"/>
+  <rect x="310" y="129.3" width="80" height="100.7" fill="#A7BEAE" opacity="0.85"/>
+  <rect x="420" y="79.9"  width="80" height="150.1" fill="#A7BEAE" opacity="0.85"/>
+  <!-- Bar value labels -->
+  <text x="130" y="123" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.904</text>
+  <text x="240" y="95"  font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.919</text>
+  <text x="350" y="125" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.903</text>
+  <text x="460" y="75"  font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.929</text>
+  <!-- X labels -->
+  <text x="130" y="250" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V1</text>
+  <text x="240" y="250" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V2</text>
+  <text x="350" y="250" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V3</text>
+  <text x="460" y="250" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V5</text>
+  <text x="130" y="268" font-size="10" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle">base</text>
+  <text x="240" y="268" font-size="10" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle">+climatology</text>
+  <text x="350" y="268" font-size="10" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle">+residuals</text>
+  <text x="460" y="268" font-size="10" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle">+ensemble</text>
+  <!-- Title -->
+  <text x="310" y="25" font-size="14" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">Leaderboard MAE (lower is better)</text>
+</svg>
+<div class="svg-caption">Five versions of feature engineering. No real progress.</div>
+
+<div class="example">
+<h4>Why this happened</h4>
+<p>The model was being trained to <em>minimise absolute error</em>. There's a mathematical fact about this: a model trained to minimise absolute error will, given any set of features, learn to predict the <strong>median</strong> of what it has seen.</p>
+<p>And the median of our training data is dominated by zeros — because 60% of scores are zero. So the model's predictions kept gravitating to near-zero values, regardless of how many fancy features we added.</p>
+</div>
+
+<div class="callout">
+<strong>The diagnosis</strong>
+The wall wasn't a feature problem. It was a problem with <em>how we were asking the model to learn</em>. We needed to change the question itself.
+</div>
+</section>
+
+<!-- ============================== SECTION 4 ============================== -->
+<section class="section" id="pivot">
+<h2>4 · The pivot: asking a different question</h2>
+
+<p>Instead of asking the model "what number is the drought score?", we asked it <strong>"how likely is each possible score?"</strong></p>
+
+<p>The model now outputs <strong>six probabilities</strong> — one for each possible answer (0, 1, 2, 3, 4, 5). These probabilities sum to 1.</p>
+
+<!-- SVG: probability bars showing one example -->
+<svg viewBox="0 0 600 260" width="600">
+  <line x1="60" y1="30" x2="60" y2="200" stroke="#3D2817" stroke-width="1"/>
+  <line x1="60" y1="200" x2="580" y2="200" stroke="#3D2817" stroke-width="1"/>
+  <!-- Y labels -->
+  <text x="20" y="35"  font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.50</text>
+  <text x="20" y="118" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.25</text>
+  <text x="20" y="204" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.00</text>
+  <!-- Probabilities: 0.40, 0.30, 0.18, 0.07, 0.03, 0.02 -->
+  <!-- height = prob/0.50 * 170 -->
+  <rect x="90"  y="64"  width="60" height="136" fill="#B85042"/>   <!-- 0.40 -->
+  <rect x="170" y="98"  width="60" height="102" fill="#B85042"/>   <!-- 0.30 -->
+  <rect x="250" y="139" width="60" height="61"  fill="#A7BEAE"/>   <!-- 0.18 -->
+  <rect x="330" y="176" width="60" height="24"  fill="#A7BEAE"/>   <!-- 0.07 -->
+  <rect x="410" y="190" width="60" height="10"  fill="#A7BEAE"/>   <!-- 0.03 -->
+  <rect x="490" y="193" width="60" height="7"   fill="#A7BEAE"/>   <!-- 0.02 -->
+  <!-- Labels above -->
+  <text x="120" y="60"  font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.40</text>
+  <text x="200" y="94"  font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.30</text>
+  <text x="280" y="135" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.18</text>
+  <text x="360" y="172" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.07</text>
+  <text x="440" y="186" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.03</text>
+  <text x="520" y="189" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.02</text>
+  <!-- X labels -->
+  <text x="120" y="218" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0</text>
+  <text x="200" y="218" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">1</text>
+  <text x="280" y="218" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">2</text>
+  <text x="360" y="218" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">3</text>
+  <text x="440" y="218" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">4</text>
+  <text x="520" y="218" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">5</text>
+  <!-- Highlight median = 1 -->
+  <rect x="172" y="96" width="56" height="106" fill="none" stroke="#FFE9A8" stroke-width="3" rx="3"/>
+  <text x="200" y="240" font-size="12" font-family="Trebuchet MS" fill="#B85042" text-anchor="middle" font-weight="bold">↑ median = 1</text>
+  <!-- Title -->
+  <text x="320" y="20" font-size="14" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">The model's output for one prediction (a probability for each class)</text>
+</svg>
+
+<div class="example">
+<h4>Worked example: computing the median</h4>
+<p>The model says:</p>
+<div class="formula">
+P(score = 0) = 0.40<br>
+P(score = 1) = 0.30<br>
+P(score = 2) = 0.18<br>
+P(score = 3) = 0.07<br>
+P(score = 4) = 0.03<br>
+P(score = 5) = 0.02
+</div>
+<p>To find the median, we add up the probabilities from left to right until we cross <strong>0.5</strong>:</p>
+<div class="formula">
+After class 0:  0.40       <span style="color:#6B5D4F">(not yet 0.5)</span><br>
+After class 1:  0.40 + 0.30 = <span class="hl">0.70</span>   <span style="color:#3C6E4C">(crossed 0.5!)</span>
+</div>
+<p>So the median is <strong>1</strong>. Our prediction for this region-week is <strong>1</strong>.</p>
+</div>
+
+<h3>Why median, not average?</h3>
+
+<div class="compare">
+  <div class="before">
+    <h4>If we used the average</h4>
+    <p>0×0.40 + 1×0.30 + 2×0.18 + 3×0.07 + 4×0.03 + 5×0.02 = <strong>1.09</strong></p>
+    <p>But the true answer is always a whole number, so 1.09 can <em>never</em> be exactly right.</p>
+  </div>
+  <div class="after">
+    <h4>Using the median</h4>
+    <p>The median is <strong>1</strong> — a whole number.</p>
+    <p>If the true answer is 1, we're exactly right. If it's 0 or 2, we're off by just 1.</p>
+  </div>
+</div>
+
+<p>There's a mathematical theorem here: <strong>for MAE (absolute error), the median is the provably best single number to predict from a probability distribution</strong>. It's not just a hack — it's the right answer.</p>
+
+<div class="callout">
+<strong>Result of the pivot</strong>
+Leaderboard score dropped from <span class="metric-pill bad">0.9030</span> to <span class="metric-pill good">0.8849</span>. Our first real breakthrough.
+</div>
+</section>
+
+<!-- ============================== SECTION 5 ============================== -->
+<section class="section" id="decomp">
+<h2>5 · The decomposition: two specialists instead of one</h2>
+
+<p>After V6, we had one model trying to do <strong>two jobs at once</strong>: deciding whether there's drought at all, AND deciding how bad the drought is. These are very different kinds of decision.</p>
+
+<div class="example">
+<h4>Real-world analogy</h4>
+<p>Imagine forecasting tomorrow's rain. There are really two questions:</p>
+<ul>
+  <li><strong>Question A:</strong> Will it rain at all? <em>(yes / no)</em></li>
+  <li><strong>Question B:</strong> If it rains, how heavy? <em>(drizzle, shower, downpour, storm)</em></li>
+</ul>
+<p>A weather forecaster who tries to answer both questions with a single model has to compromise. A team of two specialists — one for each question — does each job better.</p>
+</div>
+
+<h3>What V9 does</h3>
+
+<!-- SVG: two-stage architecture -->
+<svg viewBox="0 0 700 320" width="700">
+  <!-- Features box -->
+  <rect x="20" y="130" width="120" height="60" rx="8" fill="#F2EDE2" stroke="#3D2817" stroke-width="1.5"/>
+  <text x="80" y="158" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">347 features</text>
+  <text x="80" y="178" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle">(91-day window)</text>
+
+  <!-- Arrows out -->
+  <line x1="140" y1="145" x2="200" y2="80" stroke="#3D2817" stroke-width="1.5"/>
+  <line x1="140" y1="175" x2="200" y2="240" stroke="#3D2817" stroke-width="1.5"/>
+  <polygon points="200,80 192,76 195,84" fill="#3D2817"/>
+  <polygon points="200,240 192,236 195,244" fill="#3D2817"/>
+
+  <!-- Component A -->
+  <rect x="200" y="50" width="180" height="80" rx="8" fill="#B85042" stroke="#3D2817" stroke-width="1.5"/>
+  <text x="290" y="78" font-size="14" font-family="Trebuchet MS" fill="white" text-anchor="middle" font-weight="bold">Component A</text>
+  <text x="290" y="98" font-size="11" font-family="Trebuchet MS" fill="white" text-anchor="middle">"Is there drought?"</text>
+  <text x="290" y="115" font-size="10" font-family="Trebuchet MS" fill="#F2EDE2" text-anchor="middle" font-style="italic">trained on ALL rows</text>
+
+  <!-- Component B -->
+  <rect x="200" y="210" width="180" height="80" rx="8" fill="#A7BEAE" stroke="#3D2817" stroke-width="1.5"/>
+  <text x="290" y="238" font-size="14" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">Component B</text>
+  <text x="290" y="258" font-size="11" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">"How severe?"</text>
+  <text x="290" y="275" font-size="10" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-style="italic">trained on drought rows only</text>
+
+  <!-- Outputs labels -->
+  <text x="430" y="95" font-size="12" font-family="Courier New" fill="#B85042" font-weight="bold">p_A</text>
+  <text x="430" y="255" font-size="12" font-family="Courier New" fill="#3C6E4C" font-weight="bold">p_B(1..5)</text>
+
+  <!-- Arrows to combiner -->
+  <line x1="380" y1="90"  x2="480" y2="155" stroke="#3D2817" stroke-width="1.5"/>
+  <line x1="380" y1="250" x2="480" y2="180" stroke="#3D2817" stroke-width="1.5"/>
+  <polygon points="480,155 472,151 475,159" fill="#3D2817"/>
+  <polygon points="480,180 472,182 475,174" fill="#3D2817"/>
+
+  <!-- Combiner -->
+  <rect x="480" y="130" width="200" height="80" rx="8" fill="#3D2817" stroke="#3D2817" stroke-width="1.5"/>
+  <text x="580" y="155" font-size="13" font-family="Trebuchet MS" fill="#F2EDE2" text-anchor="middle" font-weight="bold">Combine</text>
+  <text x="580" y="175" font-size="10" font-family="Courier New" fill="#F2EDE2" text-anchor="middle">P(0) = 1 − p_A</text>
+  <text x="580" y="192" font-size="10" font-family="Courier New" fill="#F2EDE2" text-anchor="middle">P(k≥1) = p_A × p_B(k)</text>
+  <text x="580" y="205" font-size="10" font-family="Trebuchet MS" fill="#A7BEAE" text-anchor="middle">→ take the median</text>
+
+  <!-- Final output -->
+  <line x1="580" y1="210" x2="580" y2="245" stroke="#3D2817" stroke-width="1.5"/>
+  <polygon points="580,245 576,237 584,237" fill="#3D2817"/>
+  <text x="580" y="270" font-size="14" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">Prediction (0–5)</text>
+</svg>
+
+<dl class="kv">
+  <dt>Component A</dt>
+  <dd>A binary classifier — sees all the data, learns to output a single probability: how likely is it that drought is happening?</dd>
+  <dt>Component B</dt>
+  <dd>A 5-class classifier — sees <strong>only</strong> the rows where drought is actually happening. Its job is to distinguish mild (1) from severe (5) when drought is present.</dd>
+  <dt>Combine</dt>
+  <dd>Multiply Component A's output by Component B's output to get the full probability distribution over all six scores. Then take the median exactly like in V6.</dd>
+</dl>
+
+<div class="example">
+<h4>Worked example: how the two components combine</h4>
+<p>Suppose Component A says <strong>p_A = 0.7</strong> (70% chance of drought) and Component B says:</p>
+<div class="formula">
+p_B(1) = 0.50,  p_B(2) = 0.30,  p_B(3) = 0.12,  p_B(4) = 0.06,  p_B(5) = 0.02
+</div>
+<p>Then we combine:</p>
+<div class="formula">
+P(score=0) = 1 − 0.7 = <strong>0.30</strong><br>
+P(score=1) = 0.7 × 0.50 = <strong>0.35</strong><br>
+P(score=2) = 0.7 × 0.30 = <strong>0.21</strong><br>
+P(score=3) = 0.7 × 0.12 = <strong>0.084</strong><br>
+P(score=4) = 0.7 × 0.06 = <strong>0.042</strong><br>
+P(score=5) = 0.7 × 0.02 = <strong>0.014</strong>
+</div>
+<p>Cumulative: 0.30 (class 0) → <strong>0.65</strong> (class 1) ✓ crossed 0.5! So <strong>median = 1</strong>.</p>
+</div>
+
+<h3>Why does this help?</h3>
+
+<div class="compare">
+  <div class="before">
+    <h4>Single model (V8)</h4>
+    <p>Has to learn BOTH the "drought or not" boundary AND the severity gradient — and the 60% zero mass keeps dragging it toward predicting zero.</p>
+  </div>
+  <div class="after">
+    <h4>Two specialists (V9)</h4>
+    <p>Component A sees all data and gets the threshold sharp. Component B never sees zeros, so it can focus entirely on the 1-vs-2-vs-3 distinctions.</p>
+  </div>
+</div>
+
+<div class="callout">
+<strong>Result of the decomposition</strong>
+Leaderboard dropped from <span class="metric-pill bad">0.8849</span> to <span class="metric-pill good">0.8671</span>. Our biggest single jump.
+</div>
+</section>
+
+<!-- ============================== SECTION 6 ============================== -->
+<section class="section" id="ensemble">
+<h2>6 · The diversification: many models, less error</h2>
+
+<p>Even the best single model makes some random mistakes. The classic trick is: train several models and average their answers — the random errors cancel out.</p>
+
+<p>But there's a catch: <strong>models of the same type tend to make similar mistakes</strong>. Averaging 50 nearly-identical models barely helps. The trick is to use models that are <em>structurally different</em>.</p>
+
+<div class="example">
+<h4>Real-estate analogy</h4>
+<p>Imagine you're estimating a house price. You could ask:</p>
+<ul>
+  <li><strong>Option A:</strong> Five agents who all trained at the same brokerage. They'll give you similar numbers — averaging them barely improves anything.</li>
+  <li><strong>Option B:</strong> Three agents from one brokerage AND two from a competing brokerage. The two brokerages teach different methods, so the agents make different kinds of mistakes. Averaging cancels more error.</li>
+</ul>
+<p>V10 is Option B for machine learning models.</p>
+</div>
+
+<h3>V10's ensemble structure</h3>
+
+<!-- SVG: ensemble structure -->
+<svg viewBox="0 0 700 280" width="700">
+  <!-- Family alpha block -->
+  <rect x="40" y="50" width="180" height="180" rx="10" fill="#B85042" opacity="0.12" stroke="#B85042" stroke-width="2"/>
+  <text x="130" y="78" font-size="14" font-family="Trebuchet MS" fill="#B85042" text-anchor="middle" font-weight="bold">Family α</text>
+  <text x="130" y="96" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">leaf-wise trees</text>
+  <!-- Three model boxes -->
+  <rect x="65" y="115" width="130" height="28" rx="5" fill="#B85042"/>
+  <text x="130" y="134" font-size="12" font-family="Trebuchet MS" fill="white" text-anchor="middle">seed 7</text>
+  <rect x="65" y="151" width="130" height="28" rx="5" fill="#B85042"/>
+  <text x="130" y="170" font-size="12" font-family="Trebuchet MS" fill="white" text-anchor="middle">seed 42</text>
+  <rect x="65" y="187" width="130" height="28" rx="5" fill="#B85042"/>
+  <text x="130" y="206" font-size="12" font-family="Trebuchet MS" fill="white" text-anchor="middle">seed 123</text>
+
+  <!-- Family beta block -->
+  <rect x="250" y="50" width="180" height="180" rx="10" fill="#A7BEAE" opacity="0.18" stroke="#3C6E4C" stroke-width="2"/>
+  <text x="340" y="78" font-size="14" font-family="Trebuchet MS" fill="#3C6E4C" text-anchor="middle" font-weight="bold">Family β</text>
+  <text x="340" y="96" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">symmetric trees</text>
+  <rect x="275" y="115" width="130" height="28" rx="5" fill="#3C6E4C"/>
+  <text x="340" y="134" font-size="12" font-family="Trebuchet MS" fill="white" text-anchor="middle">seed 42</text>
+  <rect x="275" y="151" width="130" height="28" rx="5" fill="#3C6E4C"/>
+  <text x="340" y="170" font-size="12" font-family="Trebuchet MS" fill="white" text-anchor="middle">seed 1337</text>
+
+  <!-- Arrows -->
+  <line x1="430" y1="140" x2="500" y2="140" stroke="#3D2817" stroke-width="2"/>
+  <polygon points="500,140 492,135 492,145" fill="#3D2817"/>
+
+  <!-- Averager -->
+  <rect x="500" y="100" width="170" height="80" rx="10" fill="#3D2817"/>
+  <text x="585" y="128" font-size="14" font-family="Trebuchet MS" fill="#F2EDE2" text-anchor="middle" font-weight="bold">Average</text>
+  <text x="585" y="146" font-size="11" font-family="Trebuchet MS" fill="#F2EDE2" text-anchor="middle">probability vectors</text>
+  <text x="585" y="164" font-size="11" font-family="Trebuchet MS" fill="#A7BEAE" text-anchor="middle">→ then take median</text>
+
+  <!-- Bottom label -->
+  <text x="350" y="260" font-size="13" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">
+    Done TWICE — once for Component A, once for Component B
+  </text>
+  <text x="350" y="277" font-size="13" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">
+    Across 5 weekly horizons → 50 models total
+  </text>
+</svg>
+
+<dl class="kv">
+  <dt>Family α</dt>
+  <dd>Builds trees one branch at a time, picking the most informative split next.</dd>
+  <dt>Family β</dt>
+  <dd>Builds symmetric trees and handles features in a fundamentally different way.</dd>
+  <dt>Total models</dt>
+  <dd>(3 + 2) per stage × 2 stages × 5 horizons = <strong>50 models</strong></dd>
+  <dt>Training time</dt>
+  <dd>About <strong>3.5 hours</strong> on a laptop. V9 took 37 minutes; V10 is roughly 5–6× longer.</dd>
+</dl>
+
+<h3>How the models combine</h3>
+<p>For each prediction:</p>
+<ol>
+  <li>All 5 binary models produce a probability — we average them to get a single <strong>p_A</strong>.</li>
+  <li>All 5 severity models produce a 5-vector — we average them element-by-element to get a single <strong>p_B</strong>.</li>
+  <li>Combine using the V9 formula above.</li>
+  <li>Take the median.</li>
+</ol>
+
+<div class="callout">
+<strong>Result of the ensemble</strong>
+Validation MAE dropped from <span class="metric-pill bad">0.297</span> (V9) to <span class="metric-pill good">0.291</span> (V10) — our best validation score ever. Leaderboard pending.
+</div>
+</section>
+
+<!-- ============================== SECTION 7 ============================== -->
+<section class="section" id="results">
+<h2>7 · Where we are today</h2>
+
+<!-- SVG: full leaderboard progression -->
+<svg viewBox="0 0 700 300" width="700">
+  <line x1="60" y1="40" x2="60" y2="240" stroke="#3D2817" stroke-width="1"/>
+  <line x1="60" y1="240" x2="680" y2="240" stroke="#3D2817" stroke-width="1"/>
+  <!-- Y axis labels (range 0.85 to 0.95) -->
+  <text x="20" y="48"  font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.95</text>
+  <text x="20" y="148" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.90</text>
+  <text x="20" y="244" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F">0.85</text>
+
+  <!-- Baseline 2 line at 0.8623 -->
+  <!-- y = 240 - (0.8623 - 0.85)/0.10 * 200 = 240 - 24.6 = 215.4 -->
+  <line x1="60" y1="215.4" x2="680" y2="215.4" stroke="#3C6E4C" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="660" y="211" font-size="11" font-family="Trebuchet MS" fill="#3C6E4C" text-anchor="end" font-weight="bold">Baseline 2 (0.8623)</text>
+
+  <!-- Bars: V1=0.904, V3=0.903, V6=0.886, V8=0.885, V9=0.867, V10=?
+       y_score = 240 - (score - 0.85)/0.10 * 200 -->
+  <!-- V1 0.904: y = 240 - 108 = 132 ; h = 108 -->
+  <rect x="100" y="132" width="70" height="108" fill="#A7BEAE" opacity="0.85"/>
+  <text x="135" y="127" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.904</text>
+  <text x="135" y="260" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V1</text>
+  <!-- V3 0.903: y = 240 - 106 = 134 -->
+  <rect x="190" y="134" width="70" height="106" fill="#A7BEAE" opacity="0.85"/>
+  <text x="225" y="129" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.903</text>
+  <text x="225" y="260" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V3</text>
+  <!-- V6 0.886: y = 240 - 72 = 168 -->
+  <rect x="280" y="168" width="70" height="72" fill="#B85042" opacity="0.85"/>
+  <text x="315" y="163" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.886</text>
+  <text x="315" y="260" font-size="13" font-family="Trebuchet MS" fill="#B85042" text-anchor="middle" font-weight="bold">V6 ★</text>
+  <!-- V8 0.885: y = 240 - 70 = 170 -->
+  <rect x="370" y="170" width="70" height="70" fill="#B85042" opacity="0.85"/>
+  <text x="405" y="165" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle">0.885</text>
+  <text x="405" y="260" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V8</text>
+  <!-- V9 0.867: y = 240 - 34 = 206 -->
+  <rect x="460" y="206" width="70" height="34" fill="#B85042"/>
+  <text x="495" y="201" font-size="12" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">0.867</text>
+  <text x="495" y="260" font-size="13" font-family="Trebuchet MS" fill="#B85042" text-anchor="middle" font-weight="bold">V9 ★</text>
+  <!-- V10 pending: hatched bar around 0.86 -->
+  <rect x="550" y="216" width="70" height="24" fill="#3D2817" opacity="0.25" stroke="#3D2817" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="585" y="211" font-size="12" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">pending</text>
+  <text x="585" y="260" font-size="13" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">V10</text>
+
+  <!-- Title -->
+  <text x="370" y="25" font-size="14" font-family="Trebuchet MS" fill="#3D2817" text-anchor="middle" font-weight="bold">
+    Leaderboard MAE across all our versions  (lower is better)
+  </text>
+  <text x="370" y="285" font-size="11" font-family="Trebuchet MS" fill="#6B5D4F" text-anchor="middle" font-style="italic">
+    ★ = a version where we made a key architectural change
+  </text>
+</svg>
+
+<h3>Three things we learned</h3>
+
+<ol>
+  <li><strong>Change the question, not just the data.</strong> Five rounds of better features moved nothing. One change to <em>how the model is trained</em> broke the wall.</li>
+  <li><strong>Split big problems into smaller specialists.</strong> One model doing two jobs always compromises. Two focused models do both jobs better.</li>
+  <li><strong>Trust real results, not your own validation scores.</strong> Differences of 0.001–0.004 in validation are often just noise. The leaderboard tells the truth.</li>
+</ol>
+
+<div class="warn">
+<strong>A cautionary tale: the weekmix failure</strong>
+After V9, we tried mixing V8's predictions (for weeks 1–3) with V9's predictions (for weeks 4–5). Our validation MAE for this blend looked slightly better than V9 alone (0.293 vs 0.297). We submitted it — and it scored <strong>0.8731</strong> on the leaderboard, much worse than V9's 0.8671. The lesson: small validation differences aren't reliable signals. We wasted one of our submissions learning this.
+</div>
+</section>
+
+<!-- ============================== SECTION 8 ============================== -->
+<section class="section" id="qa">
+<h2>8 · Common questions</h2>
+
+<div class="q">Q: Why is our validation MAE around 0.29 but the leaderboard around 0.87?</div>
+<div class="a">Because the test set has more drought events than our training data — a distribution shift we can't control. Validation is drawn from the training distribution, so it looks artificially good. Every team faces this gap; it's a property of the dataset, not a sign our model is broken.</div>
+
+<div class="q">Q: Why didn't adding more features help in the early versions?</div>
+<div class="a">Because we were minimising absolute error, which mathematically means predicting the median. With 60% zeros in the data, the median stays near zero no matter how good the features are. The loss function was the bottleneck, not the inputs.</div>
+
+<div class="q">Q: Why does Component B only see drought rows during training?</div>
+<div class="a">The zero rows don't help it learn the difference between mild and severe drought — they just tell it drought is absent. Including them would drag its outputs toward zero. By keeping it focused, every training row carries useful severity signal.</div>
+
+<div class="q">Q: Why not train 50 models of the same type instead of mixing two types?</div>
+<div class="a">Models of the same type tend to make the same mistakes. Our V6→V8 experiment showed that 3 models of the same type gained only 0.0009 over 1 model — adding more barely helps. Real diversity comes from structurally different model families.</div>
+
+<div class="q">Q: What's next after V10?</div>
+<div class="a">First, confirm V10's leaderboard result. Then we're looking at a fundamentally different architecture — a sequence model (LSTM or Transformer) that reads the daily weather data directly, instead of working from our hand-engineered summaries. The top teams are at ~0.80, suggesting there's signal in the daily sequence that our features don't capture.</div>
+
+<div class="q">Q: How long does it take to train the full V10 model?</div>
+<div class="a">About 3.5 hours on a laptop. V9 took 37 minutes; V10's ensemble adds the extra time. We only need to train once per submission.</div>
+
+</section>
+
+<footer>
+  Team 2 · Data Mining 2026 · Drought Severity Prediction · Final Project
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# =========================================================================
+# Data files (too large for git — teammates download from Kaggle separately)
+# =========================================================================
+data/
+
+# =========================================================================
+# Generated submission CSVs (re-created by running main_v*.py scripts)
+# Run logs are KEPT in git for the audit trail.
+# =========================================================================
+submission*.csv
+
+# Intermediate experimental outputs (regenerable, large quantity, low value)
+baseline_*.csv
+blend_*.csv
+clipped_*.csv
+
+# =========================================================================
+# Build / cache artifacts
+# =========================================================================
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+catboost_info/
+
+# Office lock files (when a .docx/.pptx is open in Word/PowerPoint)
+~$*
+
+# Junk directories
+New folder/
+
+# =========================================================================
+# IDE
+# =========================================================================
+.vscode/
+.idea/
+*.swp
+.DS_Store

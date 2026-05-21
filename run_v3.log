@@ -1,0 +1,25 @@
+[paths] data dir: C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\data
+[load] train.csv
+[load] test.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] building per-(region, month) lookups ...
+             26,976 (region, month) rows  (2.2s)
+[samples] building training samples (residual targets) ...
+[samples] 860,984 samples, 277 features  (207.8s)
+[samples] building test features ...
+[samples] 2,248 test rows, 277 features  (50.0s)
+[train] fitting residual models, one per horizon ...
+        train rows: 843,000   val rows: 17,984
+        week1: best_iter=412  val_MAE_resid=0.4203  val_MAE_full=0.4114  (133.5s)
+        week2: best_iter=258  val_MAE_resid=0.4134  val_MAE_full=0.4061  (89.7s)
+        week3: best_iter=281  val_MAE_resid=0.4163  val_MAE_full=0.4099  (95.5s)
+        week4: best_iter=283  val_MAE_resid=0.4167  val_MAE_full=0.4113  (109.1s)
+        week5: best_iter=261  val_MAE_resid=0.4222  val_MAE_full=0.4168  (76.0s)
+[train] macro-avg val MAE (full pred) = 0.4111
+[train]   (residual-only MAE       = 0.4178)
+[predict] generating predictions ...
+[predict] wrote C:\Users\Jeff\Downloads\Data Mining Final Project Group\solution\submission.csv  (2,248 rows)
+[done] total runtime: 824.7s
