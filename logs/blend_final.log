@@ -1,0 +1,12 @@
+[blend] auto-discovered sources: ['g_fast:gbdt', 'g_full:gbdt', 'n_base:neural', 'n_evid:neural', 'n_nore:neural', 'n_saits:neural']
+[blend] 6 sources: ['g_fast:gbdt', 'g_full:gbdt', 'n_base:neural', 'n_evid:neural', 'n_nore:neural', 'n_saits:neural']
+   g_fast:gbdt    val_MAE=0.2924
+   g_full:gbdt    val_MAE=0.2910
+   n_base:neural  val_MAE=0.2891
+   n_evid:neural  val_MAE=0.2946
+   n_nore:neural  val_MAE=0.2936
+   n_saits:neural  val_MAE=0.2867
+[blend] best val_MAE=0.2811  weights={'g_fast:gbdt': 0.037, 'g_full:gbdt': 0.367, 'n_base:neural': 0.042, 'n_evid:neural': 0.008, 'n_nore:neural': 0.24, 'n_saits:neural': 0.307}
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_v12_final_median.csv  week1 mean=1.260 std=1.165 frac_zero=0.289 frac_gt_1=0.337
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_v12_final_mean.csv  week1 mean=1.356 std=0.945 frac_zero=0.000 frac_gt_1=0.582
+[blend] wrote submission_v12_final_median.csv

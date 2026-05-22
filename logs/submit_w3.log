@@ -1,0 +1,27 @@
+[one] n_e_s_pdec:neural  val_MAE(valopt)=0.2963  natural test_fz=0.343
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_pdec_fz18_median.csv  week1 mean=1.298 std=0.968 frac_zero=0.180 frac_gt_1=0.331
+[one] fz~0.18 -> test_fz=0.180  wrote submission_n_e_s_pdec_fz18_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_pdec_fz20_median.csv  week1 mean=1.278 std=0.984 frac_zero=0.200 frac_gt_1=0.331
+[one] fz~0.20 -> test_fz=0.200  wrote submission_n_e_s_pdec_fz20_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_pdec_fz22_median.csv  week1 mean=1.258 std=1.000 frac_zero=0.220 frac_gt_1=0.331
+[one] fz~0.22 -> test_fz=0.220  wrote submission_n_e_s_pdec_fz22_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_pdec_fz24_median.csv  week1 mean=1.238 std=1.014 frac_zero=0.240 frac_gt_1=0.331
+[one] fz~0.24 -> test_fz=0.240  wrote submission_n_e_s_pdec_fz24_median.csv
+[one] n_e_s_noprune:neural  val_MAE(valopt)=0.2915  natural test_fz=0.337
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_noprune_fz18_median.csv  week1 mean=1.329 std=1.006 frac_zero=0.180 frac_gt_1=0.339
+[one] fz~0.18 -> test_fz=0.180  wrote submission_n_e_s_noprune_fz18_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_noprune_fz20_median.csv  week1 mean=1.309 std=1.022 frac_zero=0.200 frac_gt_1=0.339
+[one] fz~0.20 -> test_fz=0.200  wrote submission_n_e_s_noprune_fz20_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_noprune_fz22_median.csv  week1 mean=1.289 std=1.037 frac_zero=0.220 frac_gt_1=0.339
+[one] fz~0.22 -> test_fz=0.220  wrote submission_n_e_s_noprune_fz22_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_noprune_fz24_median.csv  week1 mean=1.269 std=1.052 frac_zero=0.240 frac_gt_1=0.339
+[one] fz~0.24 -> test_fz=0.240  wrote submission_n_e_s_noprune_fz24_median.csv
+[one] n_e_s_nore_pdec:neural  val_MAE(valopt)=0.2929  natural test_fz=0.319
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_nore_pdec_fz18_median.csv  week1 mean=1.438 std=1.110 frac_zero=0.180 frac_gt_1=0.391
+[one] fz~0.18 -> test_fz=0.180  wrote submission_n_e_s_nore_pdec_fz18_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_nore_pdec_fz20_median.csv  week1 mean=1.418 std=1.127 frac_zero=0.200 frac_gt_1=0.391
+[one] fz~0.20 -> test_fz=0.200  wrote submission_n_e_s_nore_pdec_fz20_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_nore_pdec_fz22_median.csv  week1 mean=1.398 std=1.143 frac_zero=0.220 frac_gt_1=0.391
+[one] fz~0.22 -> test_fz=0.220  wrote submission_n_e_s_nore_pdec_fz22_median.csv
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_e_s_nore_pdec_fz24_median.csv  week1 mean=1.378 std=1.158 frac_zero=0.240 frac_gt_1=0.391
+[one] fz~0.24 -> test_fz=0.240  wrote submission_n_e_s_nore_pdec_fz24_median.csv

@@ -24,6 +24,16 @@ venv/
 .env
 catboost_info/
 
+# =========================================================================
+# V12 regenerable / large / personal artifacts (canonical logs live in logs/)
+# =========================================================================
+v12_cache/
+data_synth_smoke/
+_paper_text.txt
+/sweep.log
+/sweep2.log
+/v12_sub300.log
+
 # Office lock files (when a .docx/.pptx is open in Word/PowerPoint)
 ~$*
 

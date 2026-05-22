@@ -1,0 +1,90 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=directml  head=softmax  saits=False  evid_calib=False
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.7s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.7s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (191.7s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (24.1s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+
+========== GBDT (V10 two-stage family ensemble) ==========
+[train] V10 ensemble: 3 LGB seeds + 2 CatBoost seeds per stage
+        train rows: 845,248  val rows: 11,240
+
+  === Horizon 1/5 (week 1) ===
+    [bin] LGB seed=   7  best_iter= 109  (82s)
+    [bin] LGB seed=  42  best_iter= 109  (79s)
+    [bin] LGB seed= 123  best_iter=  81  (71s)
+    [bin]  CB seed=  42  best_iter= 234  (118s)
+    [bin]  CB seed=1337  best_iter= 146  (92s)
+    [sev] LGB seed=   7  best_iter=  45  (116s)  n_train_sev=344,926
+    [sev] LGB seed=  42  best_iter=  36  (111s)  n_train_sev=344,926
+    [sev] LGB seed= 123  best_iter=  31  (112s)  n_train_sev=344,926
+    [sev]  CB seed=  42  best_iter= 207  (497s)
+    [sev]  CB seed=1337  best_iter= 175  (346s)
+  >> week1 ensemble  binary_acc=0.8860  val_MAE_median=0.3090  val_MAE_mean=0.3735  (horizon total 1624s)
+
+  === Horizon 2/5 (week 2) ===
+    [bin] LGB seed=   7  best_iter= 106  (77s)
+    [bin] LGB seed=  42  best_iter= 109  (78s)
+    [bin] LGB seed= 123  best_iter=  88  (74s)
+    [bin]  CB seed=  42  best_iter= 178  (101s)
+    [bin]  CB seed=1337  best_iter= 263  (126s)
+    [sev] LGB seed=   7  best_iter=  36  (113s)  n_train_sev=344,422
+    [sev] LGB seed=  42  best_iter=  33  (111s)  n_train_sev=344,422
+    [sev] LGB seed= 123  best_iter=  27  (107s)  n_train_sev=344,422
+    [sev]  CB seed=  42  best_iter= 203  (375s)
+    [sev]  CB seed=1337  best_iter= 251  (425s)
+  >> week2 ensemble  binary_acc=0.8875  val_MAE_median=0.2934  val_MAE_mean=0.3669  (horizon total 1587s)
+
+  === Horizon 3/5 (week 3) ===
+    [bin] LGB seed=   7  best_iter=  99  (73s)
+    [bin] LGB seed=  42  best_iter=  83  (70s)
+    [bin] LGB seed= 123  best_iter=  88  (72s)
+    [bin]  CB seed=  42  best_iter= 120  (83s)
+    [bin]  CB seed=1337  best_iter= 122  (84s)
+    [sev] LGB seed=   7  best_iter=  24  (107s)  n_train_sev=344,828
+    [sev] LGB seed=  42  best_iter=  35  (116s)  n_train_sev=344,828
+    [sev] LGB seed= 123  best_iter=  24  (109s)  n_train_sev=344,828
+    [sev]  CB seed=  42  best_iter= 140  (309s)
+    [sev]  CB seed=1337  best_iter= 187  (359s)
+  >> week3 ensemble  binary_acc=0.8896  val_MAE_median=0.2834  val_MAE_mean=0.3901  (horizon total 1383s)
+
+  === Horizon 4/5 (week 4) ===
+    [bin] LGB seed=   7  best_iter=  88  (72s)
+    [bin] LGB seed=  42  best_iter=  82  (71s)
+    [bin] LGB seed= 123  best_iter= 106  (76s)
+    [bin]  CB seed=  42  best_iter= 103  (78s)
+    [bin]  CB seed=1337  best_iter= 133  (87s)
+    [sev] LGB seed=   7  best_iter=  35  (133s)  n_train_sev=344,196
+    [sev] LGB seed=  42  best_iter=  27  (123s)  n_train_sev=344,196
+    [sev] LGB seed= 123  best_iter=  27  (106s)  n_train_sev=344,196
+    [sev]  CB seed=  42  best_iter= 180  (350s)
+    [sev]  CB seed=1337  best_iter= 214  (386s)
+  >> week4 ensemble  binary_acc=0.8877  val_MAE_median=0.2827  val_MAE_mean=0.3978  (horizon total 1484s)
+
+  === Horizon 5/5 (week 5) ===
+    [bin] LGB seed=   7  best_iter=  73  (73s)
+    [bin] LGB seed=  42  best_iter=  76  (71s)
+    [bin] LGB seed= 123  best_iter=  73  (68s)
+    [bin]  CB seed=  42  best_iter= 118  (82s)
+    [bin]  CB seed=1337  best_iter=  99  (77s)
+    [sev] LGB seed=   7  best_iter=  30  (107s)  n_train_sev=344,524
+    [sev] LGB seed=  42  best_iter=  30  (110s)  n_train_sev=344,524
+    [sev] LGB seed= 123  best_iter=  32  (115s)  n_train_sev=344,524
+    [sev]  CB seed=  42  best_iter= 248  (421s)
+    [sev]  CB seed=1337  best_iter= 242  (416s)
+  >> week5 ensemble  binary_acc=0.8789  val_MAE_median=0.2867  val_MAE_mean=0.4187  (horizon total 1540s)
+[gbdt] val macro-MAE(median) = 0.2910
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=g_full)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_g_full_median.csv  week1 mean=1.332 std=1.166 frac_zero=0.264 frac_gt_1=0.377
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_g_full_mean.csv  week1 mean=1.464 std=0.952 frac_zero=0.000 frac_gt_1=0.645
+[V12] done in 131.5 min -> submission_g_full_median.csv

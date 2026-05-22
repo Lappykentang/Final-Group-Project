@@ -1,0 +1,56 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=cpu  head=softmax  saits=True  evid_calib=False
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.5s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.7s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (184.2s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (23.5s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+[seqbank:train] 12,319,040 rows x 24 channels (1.18 GB)  (2.7s)
+[seqbank:test] 204,568 rows x 24 channels (0.02 GB)  (0.1s)
+[34m
+████████ ██ ███    ███ ███████       ███████ ███████ ██████  ██ ███████ ███████     █████  ██
+   ██    ██ ████  ████ ██            ██      ██      ██   ██ ██ ██      ██         ██   ██ ██
+   ██    ██ ██ ████ ██ █████   █████ ███████ █████   ██████  ██ █████   ███████    ███████ ██
+   ██    ██ ██  ██  ██ ██                 ██ ██      ██   ██ ██ ██           ██    ██   ██ ██
+   ██    ██ ██      ██ ███████       ███████ ███████ ██   ██ ██ ███████ ███████ ██ ██   ██ ██   
+ai4ts v0.0.3 - building AI for unified time-series analysis, https://time-series.ai [0m
+
+[saits] training on 40,000 windows L=91 C=22 ...
+2026-05-22 07:21:01 [INFO]: Using the given device: cpu
+2026-05-22 07:21:01 [WARNING]: \u203c\ufe0f saving_path not given. Model files and tensorboard file will not be saved.
+2026-05-22 07:21:01 [INFO]: Using customized MAE as the training loss function.
+2026-05-22 07:21:01 [INFO]: Using customized MSE as the validation metric function.
+2026-05-22 07:21:01 [INFO]: SAITS initialized with the given hyperparameters, the number of trainable parameters: 416,498
+2026-05-22 07:21:57 [INFO]: Epoch 001 - training loss (MAE): 0.5875
+2026-05-22 07:22:54 [INFO]: Epoch 002 - training loss (MAE): 0.3083
+2026-05-22 07:23:50 [INFO]: Epoch 003 - training loss (MAE): 0.2532
+2026-05-22 07:24:48 [INFO]: Epoch 004 - training loss (MAE): 0.2261
+2026-05-22 07:25:44 [INFO]: Epoch 005 - training loss (MAE): 0.2102
+2026-05-22 07:25:44 [INFO]: Finished training. The best model is from epoch#5.
+[saits] added 22 recon-error features -> static_dim=369
+
+========== Neural (autoregressive GRU + evidential) ==========
+[cluster] 16 clusters; sizes min=14 max=342 median=120
+[neural] subsample 0.50 -> 422,624/845,248 train windows
+[neural] device=cpu (cpu)
+  [ep  1/22] train_loss=1.3040  val_MAE=0.2988  (311s)
+  [ep  2/22] train_loss=1.1850  val_MAE=0.2854  (309s)
+  [ep  3/22] train_loss=1.0994  val_MAE=0.3177  (309s)
+  [ep  4/22] train_loss=1.0034  val_MAE=0.2985  (311s)
+  [ep  5/22] train_loss=0.9243  val_MAE=0.3150  (310s)
+  [ep  6/22] train_loss=0.8618  val_MAE=0.3323  (309s)
+  early stop @ ep 6 (best val_MAE=0.2854)
+[neural] val macro-MAE(median) = 0.2854
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=n_big_s)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_big_s_median.csv  week1 mean=1.194 std=1.243 frac_zero=0.355 frac_gt_1=0.314
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_big_s_mean.csv  week1 mean=1.267 std=1.023 frac_zero=0.000 frac_gt_1=0.478
+[V12] done in 48.7 min -> submission_n_big_s_median.csv

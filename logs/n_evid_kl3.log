@@ -1,0 +1,45 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=cpu  head=evidential  saits=False  evid_calib=True
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.6s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.6s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (182.0s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (23.0s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+[seqbank:train] 12,319,040 rows x 24 channels (1.18 GB)  (2.7s)
+[seqbank:test] 204,568 rows x 24 channels (0.02 GB)  (0.1s)
+
+========== Neural (autoregressive GRU + evidential) ==========
+[cluster] 16 clusters; sizes min=14 max=342 median=120
+[neural] subsample 0.50 -> 422,624/845,248 train windows
+[neural] device=cpu (cpu)
+  [ep  1/20] train_loss=3.0729  val_MAE=0.3171  (250s)
+  [ep  2/20] train_loss=2.9985  val_MAE=0.3424  (256s)
+  [ep  3/20] train_loss=2.9279  val_MAE=0.3254  (271s)
+  [ep  4/20] train_loss=2.8778  val_MAE=0.3289  (276s)
+  [ep  5/20] train_loss=2.8451  val_MAE=0.3078  (276s)
+  [ep  6/20] train_loss=2.8171  val_MAE=0.3085  (300s)
+  [ep  7/20] train_loss=2.7957  val_MAE=0.3167  (305s)
+  [ep  8/20] train_loss=2.7747  val_MAE=0.3185  (305s)
+  [ep  9/20] train_loss=2.7543  val_MAE=0.3070  (305s)
+  [ep 10/20] train_loss=2.7354  val_MAE=0.3093  (305s)
+  [ep 11/20] train_loss=2.7170  val_MAE=0.3343  (305s)
+  [ep 12/20] train_loss=2.6996  val_MAE=0.3181  (304s)
+  [ep 13/20] train_loss=2.6831  val_MAE=0.3219  (305s)
+  early stop @ ep 13 (best val_MAE=0.3070)
+[evid-calib] uncertainty-guided head fine-tune ...
+  [calib ep 1] loss=1.2487 (3s)
+  [calib ep 2] loss=1.2235 (3s)
+[neural] val macro-MAE(median) = 0.2904
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=n_evid_kl3)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_evid_kl3_median.csv  week1 mean=1.178 std=1.085 frac_zero=0.355 frac_gt_1=0.383
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_evid_kl3_mean.csv  week1 mean=1.447 std=1.061 frac_zero=0.000 frac_gt_1=0.593
+[V12] done in 67.3 min -> submission_n_evid_kl3_median.csv

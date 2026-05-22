@@ -1,0 +1,11 @@
+[clean] prune: 550,000 rows
+        rows: 550,000  regions: 116
+[climatology] per-(region, month) weather mean + std ...
+              1,392 rows  (0.1s)
+[lt-drought] computing per-region long-term drought memory ...
+             116 regions  (0.0s)
+[samples] building training samples ...
+[samples] 38,324 samples, 347 features  (8.2s)
+[prune] X=(38324, 347)  features=347
+[prune] decorr |r|>0.97: keep 250/347 -> static_keep_decorr.json
+[prune] topgain: 173/347 feats carry 90% gain, 305 carry 99% -> static_keep_topgain.json

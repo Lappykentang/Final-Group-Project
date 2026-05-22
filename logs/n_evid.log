@@ -1,0 +1,37 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=cpu  head=evidential  saits=False  evid_calib=True
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.6s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.7s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (185.5s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (23.7s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+[seqbank:train] 12,319,040 rows x 24 channels (1.18 GB)  (2.8s)
+[seqbank:test] 204,568 rows x 24 channels (0.02 GB)  (0.1s)
+
+========== Neural (autoregressive GRU + evidential) ==========
+[cluster] 16 clusters; sizes min=14 max=342 median=120
+[neural] subsample 0.50 -> 422,624/845,248 train windows
+[neural] device=cpu (cpu)
+  [ep  1/16] train_loss=0.8908  val_MAE=0.2990  (268s)
+  [ep  2/16] train_loss=0.8204  val_MAE=0.3370  (267s)
+  [ep  3/16] train_loss=0.7648  val_MAE=0.3341  (267s)
+  [ep  4/16] train_loss=0.7145  val_MAE=0.3334  (266s)
+  [ep  5/16] train_loss=0.6759  val_MAE=0.3532  (266s)
+  early stop @ ep 5 (best val_MAE=0.2990)
+[evid-calib] uncertainty-guided head fine-tune ...
+  [calib ep 1] loss=0.7302 (2s)
+  [calib ep 2] loss=0.7264 (3s)
+[neural] val macro-MAE(median) = 0.2946
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=n_evid)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_evid_median.csv  week1 mean=1.121 std=1.152 frac_zero=0.389 frac_gt_1=0.340
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_evid_mean.csv  week1 mean=1.218 std=1.024 frac_zero=0.000 frac_gt_1=0.494
+[V12] done in 27.0 min -> submission_n_evid_median.csv

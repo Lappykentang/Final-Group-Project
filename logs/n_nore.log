@@ -1,0 +1,34 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=cpu  head=softmax  saits=False  evid_calib=False
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.5s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.7s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (204.2s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (27.0s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+[seqbank:train] 12,319,040 rows x 24 channels (1.18 GB)  (3.0s)
+[seqbank:test] 204,568 rows x 24 channels (0.02 GB)  (0.1s)
+
+========== Neural (autoregressive GRU + evidential) ==========
+[cluster] 16 clusters; sizes min=14 max=342 median=120
+[neural] subsample 0.50 -> 422,624/845,248 train windows
+[neural] device=cpu (cpu)
+  [ep  1/16] train_loss=1.2919  val_MAE=0.2936  (278s)
+  [ep  2/16] train_loss=1.1534  val_MAE=0.3019  (268s)
+  [ep  3/16] train_loss=1.0341  val_MAE=0.2940  (268s)
+  [ep  4/16] train_loss=0.9413  val_MAE=0.3215  (268s)
+  [ep  5/16] train_loss=0.8776  val_MAE=0.3197  (267s)
+  early stop @ ep 5 (best val_MAE=0.2936)
+[neural] val macro-MAE(median) = 0.2936
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=n_nore)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_nore_median.csv  week1 mean=1.155 std=1.207 frac_zero=0.340 frac_gt_1=0.278
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_nore_mean.csv  week1 mean=1.230 std=0.993 frac_zero=0.000 frac_gt_1=0.478
+[V12] done in 27.4 min -> submission_n_nore_median.csv

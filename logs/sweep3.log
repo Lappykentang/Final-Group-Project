@@ -1,0 +1,18 @@
+=== V12 SWEEP3 waiting for wave-2 to finish (Fri May 22 06:42:31 TST 2026) ===
+=== V12 SWEEP3 START Fri May 22 08:05:37 TST 2026 ===
+>> [0] compute keep-sets Fri May 22 08:05:37 TST 2026
+   [prune] decorr |r|>0.97: keep 250/347 -> static_keep_decorr.json
+[prune] topgain: 173/347 feats carry 90% gain, 305 carry 99% -> static_keep_topgain.json
+>> [1/3] n_e_s_pdec (evid + saits + PRUNE) Fri May 22 08:05:52 TST 2026
+   done Fri May 22 08:44:32 TST 2026 -> [neural] val macro-MAE(median) = 0.2963
+>> [2/3] n_e_s_noprune (evid + saits, NO prune) Fri May 22 08:44:45 TST 2026
+   done Fri May 22 09:22:59 TST 2026 -> [neural] val macro-MAE(median) = 0.2915
+>> [3/3] n_e_s_nore_pdec (evid + no-region-emb + saits + PRUNE) Fri May 22 09:22:59 TST 2026
+   done Fri May 22 10:01:30 TST 2026 -> [neural] val macro-MAE(median) = 0.2929
+=== V12 SWEEP3 DONE Fri May 22 10:02:04 TST 2026 ===
+PRUNE A/B:
+  R1 prune  : [neural] val macro-MAE(median) = 0.2963
+  R2 noprune: [neural] val macro-MAE(median) = 0.2915
+  R3 nore+pr: [neural] val macro-MAE(median) = 0.2929
+CAL: [cal] valopt     val_MAE=0.2575  test_fz=0.392  (pure val-optimal blend)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_v12cal_valopt_median.csv  week1 mean=1.160 std=1.287 frac_zero=0.383 frac_gt_1=0.298

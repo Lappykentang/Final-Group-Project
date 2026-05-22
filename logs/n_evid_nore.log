@@ -1,0 +1,38 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=cpu  head=evidential  saits=False  evid_calib=True
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.5s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.7s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (197.0s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (25.0s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+[seqbank:train] 12,319,040 rows x 24 channels (1.18 GB)  (2.9s)
+[seqbank:test] 204,568 rows x 24 channels (0.02 GB)  (0.1s)
+
+========== Neural (autoregressive GRU + evidential) ==========
+[cluster] 16 clusters; sizes min=14 max=342 median=120
+[neural] subsample 0.50 -> 422,624/845,248 train windows
+[neural] device=cpu (cpu)
+  [ep  1/20] train_loss=0.8911  val_MAE=0.3088  (273s)
+  [ep  2/20] train_loss=0.8322  val_MAE=0.3026  (251s)
+  [ep  3/20] train_loss=0.8049  val_MAE=0.3107  (251s)
+  [ep  4/20] train_loss=0.7677  val_MAE=0.3117  (252s)
+  [ep  5/20] train_loss=0.7244  val_MAE=0.3301  (249s)
+  [ep  6/20] train_loss=0.6915  val_MAE=0.3169  (250s)
+  early stop @ ep 6 (best val_MAE=0.3026)
+[evid-calib] uncertainty-guided head fine-tune ...
+  [calib ep 1] loss=0.7334 (2s)
+  [calib ep 2] loss=0.7283 (2s)
+[neural] val macro-MAE(median) = 0.3016
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=n_evid_nore)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_evid_nore_median.csv  week1 mean=1.208 std=1.188 frac_zero=0.347 frac_gt_1=0.344
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_n_evid_nore_mean.csv  week1 mean=1.281 std=1.050 frac_zero=0.000 frac_gt_1=0.500
+[V12] done in 30.4 min -> submission_n_evid_nore_median.csv

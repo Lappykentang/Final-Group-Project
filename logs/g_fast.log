@@ -1,0 +1,80 @@
+[V12] data_dir=C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\data  device=directml  head=softmax  saits=False  evid_calib=False
+[load] train.csv
+[clean] train: 12,319,040 rows
+        rows: 12,319,040  regions: 2,248
+[load] test.csv
+[clean] test: 204,568 rows
+        rows: 204,568  regions: 2,248
+[climatology] per-(region, month) weather mean + std ...
+              26,976 rows  (2.6s)
+[lt-drought] computing per-region long-term drought memory ...
+             2,248 regions  (0.8s)
+[samples] building training samples ...
+[samples] 860,984 samples, 347 features  (195.1s)
+[samples] building test features ...
+[samples] 2,248 test rows, 347 features  (23.8s)
+[V12] samples=860,984  static_dim=347  train=845,248 val=11,240
+
+========== GBDT (V10 two-stage family ensemble) ==========
+[train] V10 ensemble: 3 LGB seeds + 2 CatBoost seeds per stage
+        train rows: 845,248  val rows: 11,240
+
+  === Horizon 1/5 (week 1) ===
+    [bin] LGB seed=   7  best_iter= 109  (75s)
+    [bin] LGB seed=  42  best_iter= 109  (73s)
+    [bin] LGB seed= 123  best_iter=  81  (67s)
+    [bin]  CB seed=  42  best_iter= 234  (119s)
+    [sev] LGB seed=   7  best_iter=  45  (114s)  n_train_sev=344,926
+    [sev] LGB seed=  42  best_iter=  36  (93s)  n_train_sev=344,926
+    [sev] LGB seed= 123  best_iter=  31  (91s)  n_train_sev=344,926
+    [sev]  CB seed=  42  best_iter= 207  (380s)
+  >> week1 ensemble  binary_acc=0.8841  val_MAE_median=0.3107  val_MAE_mean=0.3754  (horizon total 1011s)
+
+  === Horizon 2/5 (week 2) ===
+    [bin] LGB seed=   7  best_iter= 106  (79s)
+    [bin] LGB seed=  42  best_iter= 109  (75s)
+    [bin] LGB seed= 123  best_iter=  88  (66s)
+    [bin]  CB seed=  42  best_iter= 178  (101s)
+    [sev] LGB seed=   7  best_iter=  36  (97s)  n_train_sev=344,422
+    [sev] LGB seed=  42  best_iter=  33  (100s)  n_train_sev=344,422
+    [sev] LGB seed= 123  best_iter=  27  (93s)  n_train_sev=344,422
+    [sev]  CB seed=  42  best_iter= 203  (373s)
+  >> week2 ensemble  binary_acc=0.8860  val_MAE_median=0.2935  val_MAE_mean=0.3702  (horizon total 984s)
+
+  === Horizon 3/5 (week 3) ===
+    [bin] LGB seed=   7  best_iter=  99  (77s)
+    [bin] LGB seed=  42  best_iter=  83  (68s)
+    [bin] LGB seed= 123  best_iter=  88  (65s)
+    [bin]  CB seed=  42  best_iter= 120  (83s)
+    [sev] LGB seed=   7  best_iter=  24  (109s)  n_train_sev=344,828
+    [sev] LGB seed=  42  best_iter=  35  (96s)  n_train_sev=344,828
+    [sev] LGB seed= 123  best_iter=  24  (94s)  n_train_sev=344,828
+    [sev]  CB seed=  42  best_iter= 140  (309s)
+  >> week3 ensemble  binary_acc=0.8881  val_MAE_median=0.2838  val_MAE_mean=0.3934  (horizon total 902s)
+
+  === Horizon 4/5 (week 4) ===
+    [bin] LGB seed=   7  best_iter=  88  (68s)
+    [bin] LGB seed=  42  best_iter=  82  (64s)
+    [bin] LGB seed= 123  best_iter= 106  (71s)
+    [bin]  CB seed=  42  best_iter= 103  (78s)
+    [sev] LGB seed=   7  best_iter=  35  (96s)  n_train_sev=344,196
+    [sev] LGB seed=  42  best_iter=  27  (118s)  n_train_sev=344,196
+    [sev] LGB seed= 123  best_iter=  27  (95s)  n_train_sev=344,196
+    [sev]  CB seed=  42  best_iter= 180  (460s)
+  >> week4 ensemble  binary_acc=0.8837  val_MAE_median=0.2846  val_MAE_mean=0.4017  (horizon total 1049s)
+
+  === Horizon 5/5 (week 5) ===
+    [bin] LGB seed=   7  best_iter=  73  (61s)
+    [bin] LGB seed=  42  best_iter=  76  (61s)
+    [bin] LGB seed= 123  best_iter=  73  (60s)
+    [bin]  CB seed=  42  best_iter= 118  (82s)
+    [sev] LGB seed=   7  best_iter=  30  (91s)  n_train_sev=344,524
+    [sev] LGB seed=  42  best_iter=  30  (92s)  n_train_sev=344,524
+    [sev] LGB seed= 123  best_iter=  32  (95s)  n_train_sev=344,524
+    [sev]  CB seed=  42  best_iter= 248  (421s)
+  >> week5 ensemble  binary_acc=0.8756  val_MAE_median=0.2893  val_MAE_mean=0.4223  (horizon total 963s)
+[gbdt] val macro-MAE(median) = 0.2924
+[cache] saved proba to C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\v12_cache (tag=g_fast)
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_g_fast_median.csv  week1 mean=1.327 std=1.145 frac_zero=0.258 frac_gt_1=0.379
+  wrote C:\Users\Michael\Documents\Graduate\2026\NYCU\Final-Group-Project\submission_g_fast_mean.csv  week1 mean=1.460 std=0.939 frac_zero=0.000 frac_gt_1=0.647
+[V12] done in 86.4 min -> submission_g_fast_median.csv
