@@ -1,0 +1,25 @@
+% Main leaderboard results. Every Public MAE is the best (lowest) score among the
+% matching submissions in kaggle_submissions.csv. Baseline-2 (0.8623) is the
+% competition-provided baseline recorded in the repo (WORKFLOW.md), not our run.
+\begin{table}[t]
+\centering
+\caption{Main results: best public leaderboard MAE per milestone
+(lower is better). Baseline-2 (competition-provided) $=0.8623$.}
+\label{tab:main}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llc}
+\hline
+\textbf{Method} & \textbf{Key idea} & \textbf{Public MAE} \\
+\hline
+Naive region--month median & no ML & 1.0415 \\
+V1 LightGBM L1 reg. & per-region stats & 0.9040 \\
+V6 LightGBM multiclass & median decode & 0.8858 \\
+V9 two-stage gate & binary $\times$ severity & 0.8671 \\
+V10 LGB$+$CatBoost & family diversity & 0.8523 \\
+Evidential AR-GRU & Dirichlet head & 0.7955 \\
+CORN AR-GRU & ordinal head & 0.7982 \\
+Ensemble (evid$+$CORN) & prob.\ averaging & 0.7809 \\
+\textbf{Mega ensemble} & \textbf{LB-weighted blend} & \textbf{0.7598} \\
+\hline
+\end{tabular}
+\end{table}

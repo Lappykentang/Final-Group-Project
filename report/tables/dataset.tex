@@ -1,0 +1,26 @@
+% Dataset statistics. Sources: audit.py output recorded in TEAM_REPORT.md;
+% channel/feature counts from v12_data.py and main_v10.py.
+\begin{table}[t]
+\centering
+\caption{Dataset statistics (drought severity prediction).}
+\label{tab:data}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ll}
+\hline
+\textbf{Property} & \textbf{Value} \\
+\hline
+Regions (train $=$ test) & 2{,}248 \\
+Days per region (train / test) & 5{,}480 / 91 \\
+Training rows & 12{,}319{,}040 \\
+Test rows (one 91-day window/region) & 2{,}248 \\
+Raw weather features & 14 \\
+Neural input channels (raw+log+phys+cal) & 24 \\
+Engineered static features & 347 (369 w/ long) \\
+Scored rows (train) & 1{,}757{,}936 (14.3\%) \\
+Zero-score fraction (train) & $\sim$60\% \\
+LB-optimal zero fraction (test) & $\sim$18--20\% \\
+Forecast horizons & 5 weekly ($+7..{+}35$ d) \\
+Score range & integer $0$--$5$ \\
+\hline
+\end{tabular}
+\end{table}

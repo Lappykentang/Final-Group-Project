@@ -1,0 +1,24 @@
+% Validation vs leaderboard inversion + negative results.
+% Val MAE from logs/ (n_evid.log, g_full.log, blend_w3.log, sweep4.log,
+% blend_final.log); Public MAE from kaggle_submissions.csv. "--" = not in
+% the committed logs.
+\begin{table}[t]
+\centering
+\caption{Validation is rank-\emph{inverted} vs the leaderboard for
+shift-targeting choices (val is in-distribution, $\sim$60\% zeros; the
+test set is shifted). Negative results included for robustness.}
+\label{tab:vallb}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccl}
+\hline
+\textbf{Model / choice} & \textbf{Val MAE} & \textbf{Public MAE} & \textbf{Verdict} \\
+\hline
+SAITS (\texttt{n\_s\_nore}) & \textbf{0.2575} & 0.8802 & best val, worst LB \\
+GBDT (\texttt{g\_full}) & 0.2910 & 0.8523 & strong GBDT \\
+Evidential (\texttt{n\_evid}) & 0.2946 & \textbf{0.7955} & worst val, best single \\
+KL dial (\texttt{n\_evid\_kl3}) & 0.2904 & 0.7957 & LB-neutral \\
+Val-weighted blend & 0.2811 & 0.8203 & $<$ single 0.7955 \\
+DANN (\texttt{n\_dann}) & -- & 0.8753 & no gain \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+% Neural ablation: each row adds ONE lever to the previous configuration.
+% All Public MAE values are from kaggle_submissions.csv; val MAE from logs/.
+\begin{table}[t]
+\centering
+\caption{Ablation of the neural pipeline. Each lever is isolated by a
+clean A/B at fixed calibration; Public MAE from Kaggle.}
+\label{tab:ablation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lc}
+\hline
+\textbf{Configuration} & \textbf{Public MAE} \\
+\hline
+GBDT two-stage (V10, no neural) & 0.8523 \\
+AR-GRU, softmax head, drop region-emb (\texttt{n\_nore}), fz22 & 0.8456 \\
+AR-GRU $+$ \textbf{evidential head} (\texttt{n\_evid}), fz22 & 0.8033 \\
+\quad $+$ frac\_zero calibration $\to$ fz20 & 0.7955 \\
+\quad $+$ frac\_zero $\to$ fz18 (saturates) & 0.7955 \\
+\textbf{CORN head} (\texttt{n\_corn\_long}), fz20 q35 & 0.7982 \\
+\textbf{Ensemble} evid$+$CORN, fz20 q35 & 0.7809 \\
+\textbf{Mega ensemble}, fz18 q35 & \textbf{0.7598} \\
+\hline
+\end{tabular}
+\end{table}
