@@ -8,10 +8,20 @@ Last updated: 2026-06-07 (session 1)
 ---
 
 ## Overall status
-- **Current phase:** Phase 2/3 (data gathered; planning presentation) — after
-  completing Phase 0 and Phase 1.
-- **Rough % done:** ~40%.
+- **Current phase:** Phases 0–7 COMPLETE (draft). Awaiting user review + Overleaf
+  compile to confirm exact page count.
+- **Rough % done:** ~92% (remaining: user proofread, Overleaf compile/page check,
+  optional push).
 - Report target: 5–8 pages, IEEEtran conference template, group ID **2**.
+
+## DELIVERABLES (all in repo, branch `report-writing`)
+- `report/report.tex` — final report (preamble byte-identical to template).
+- `report/IEEEtran.cls` (unchanged copy), `report/reference.bib` (9 verified refs).
+- `report/figs/{framework,lb_trajectory}.{pdf,png}` + `report/make_figs.py`.
+- `report/tables/{dataset,main_results,ablation,val_lb}.tex` (\input-ed).
+- `report/check_tex.py` — static LaTeX checker (passes).
+- `DEV_PROGRESS.md` — Phase 1 dev log (by feature).
+- `README.md` — REWRITTEN to reproduce the best (neural-ensemble) pipeline.
 
 ## Completed
 - [x] **Phase 0 — Orientation**
@@ -24,8 +34,27 @@ Last updated: 2026-06-07 (session 1)
   - Established reproducibility reality (see Key data & decisions).
 
 ## In progress
-- **Phase 2/3** — data is gathered & verified; method fully read from code.
-  Deciding tables/figures (Phase 3) and awaiting user answers to 3 questions.
+- DONE through Phase 7. Open items: (a) user proofread; (b) compile on Overleaf
+  to confirm 5–8 pages (est. ~5–5.5); (c) decide whether to push branch / open PR.
+
+## Phase 7 verification results
+- report ↔ Kaggle: every LB number in the report/tables is the min matching public
+  score in `kaggle_submissions.csv` (verified via `make_figs.py` + manual). The
+  only non-CSV number is Baseline-2 0.8623, attributed as competition-provided.
+- report ↔ code: architecture/formulas/flags cross-checked against `v12_models.py`,
+  `v12_data.py`, `corn_models.py`, `main_lever.py`, `ensemble_submit.py`,
+  `decode_sweep.py`, `main_v12.py` (CLI flags confirmed).
+- No hallucinations: 9 references verified against primary sources (arXiv/JMLR/
+  NeurIPS/journal) via web search. All cited keys present in bib; none unused.
+- Format: `report.tex` preamble byte-identical to template (incl. the line-12
+  whitespace); `IEEEtran.cls` identical (diff -q). Only local `\arraystretch` in
+  tables (allowed, no global format change).
+- Code runs: all key Python modules byte-compile (`py_compile`) with no errors.
+- `check_tex.py`: env/brace/cite/label/figure-path checks all pass.
+- CANNOT do locally: no `pdflatex`/MiKTeX → not compiled; no Kaggle data in repo
+  → training not re-run (numbers sourced from committed logs + CSV, per design).
+- Decisions locked: English author names (Joshua Jeftha; Michael Wu; Jefferson
+  Christofelix); public scores only; README updated to best pipeline.
 
 ## Completed (added this session)
 - [x] **Phase 1 — `DEV_PROGRESS.md`** written (by-feature history, all numbers
@@ -128,9 +157,15 @@ worst LB (0.8802); evidential = near-worst val (0.2946) / best single LB (0.7955
 - Final report in `report/` subdir: copy `IEEEtran.cls`, write `report.tex`,
   extend `reference.bib` with verified real cites; figures in `report/figs/`.
 
-## Open questions for the user (Jeff)
-1. **Author names**: OK to use "Joshua Jeftha", "Michael Wu (吳忠賢)",
-   "Jefferson Christofelix (林成龍)"? Provide exact preferred display names.
-2. **Private LB**: confirmed unavailable, correct? (Report will use public only.)
-3. **Reproducibility**: confirm it's acceptable that numbers are sourced from
-   committed logs/CSV (no live retrain, since data isn't in the repo).
+## Open questions for the user (Jeff) — ANSWERED
+1. Author names → **English only** (Joshua Jeftha; Michael Wu; Jefferson
+   Christofelix). [If exact spellings/IDs differ, edit `report.tex` author block.]
+2. Private LB → not needed / not available → **public scores only**.
+3. README → **update to best pipeline** (done).
+
+## Remaining for next session / user
+- Compile `report/report.tex` on Overleaf; confirm 5–8 pages. If short, re-expand
+  the "what did not help" paragraph or add per-horizon case study; if long, trim
+  it. Easiest length knob = that paragraph + Table II.
+- Optional: `git push` the `report-writing` branch / open PR (NOT done — needs
+  user OK + GitHub auth).

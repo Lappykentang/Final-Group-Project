@@ -1,6 +1,6 @@
 % Neural ablation: each row adds ONE lever to the previous configuration.
 % All Public MAE values are from kaggle_submissions.csv; val MAE from logs/.
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Ablation of the neural pipeline. Each lever is isolated by a
 clean A/B at fixed calibration; Public MAE from Kaggle.}
@@ -20,4 +20,4 @@ AR-GRU $+$ \textbf{evidential head} (\texttt{n\_evid}), fz22 & 0.8033 \\
 \textbf{Mega ensemble}, fz18 q35 & \textbf{0.7598} \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
