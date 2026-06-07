@@ -8,8 +8,9 @@ Last updated: 2026-06-07 (session 1)
 ---
 
 ## Overall status
-- **Current phase:** Phase 1 (Development log) — starting, after completing Phase 0.
-- **Rough % done:** ~15%.
+- **Current phase:** Phase 2/3 (data gathered; planning presentation) — after
+  completing Phase 0 and Phase 1.
+- **Rough % done:** ~40%.
 - Report target: 5–8 pages, IEEEtran conference template, group ID **2**.
 
 ## Completed
@@ -23,19 +24,26 @@ Last updated: 2026-06-07 (session 1)
   - Established reproducibility reality (see Key data & decisions).
 
 ## In progress
-- **Phase 1 — Development log (`DEV_PROGRESS.md`)**: writing the by-feature
-  step-by-step history from commit history + code + logs.
+- **Phase 2/3** — data is gathered & verified; method fully read from code.
+  Deciding tables/figures (Phase 3) and awaiting user answers to 3 questions.
+
+## Completed (added this session)
+- [x] **Phase 1 — `DEV_PROGRESS.md`** written (by-feature history, all numbers
+  sourced from CSV + logs + code).
+- [x] Verified V12 val numbers against raw logs (n_evid 0.2946, n_s_nore 0.2575
+  best-val/worst-LB, g_full 0.2910 — all match docs).
+- [x] Read core method code: `v12_models.py` (AR-GRU + evidential/EDL + decode),
+  `v12_data.py` (24-channel bank: 14 raw+5 log+3 phys+2 cal; KMeans k=16),
+  `corn_models.py` (CORN ordinal), `main_lever.py` (orchestrator),
+  `ensemble_submit.py` + `decode_sweep.py` (ensemble + frac_zero/quantile decode).
 
 ## Next
-1. Finish `DEV_PROGRESS.md` (Phase 1).
-2. Phase 2 — gather/verify every number from logs (`logs/`, `run_v*.log`) + CSV + code.
-   Confirm val MAE / calibration numbers cited in docs against the raw logs.
-3. Run synthetic smoke tests (`v12_synth.py` + `smoke_test*.py`) to demonstrate
-   code executes (data is NOT in repo, so full retrain is impossible — see below).
-4. Phase 3 — data-presentation plan (tables/figures).
-5. Phase 4 — generate figures/tables.
-6. Phase 5 — writing plan. Phase 6 — write `report/report.tex`. Phase 7 — verify.
-7. Update repo `README.md` so it reproduces the **best** pipeline (currently it
+1. Get user answers (3 open questions below) — esp. author names + private LB.
+2. Run synthetic smoke (`v12_synth.py` + `smoke_test*.py`) to show code executes.
+3. Phase 4 — generate figures/tables (LB-trajectory fig; main results table;
+   ablation table; val↔LB inversion table; framework diagram).
+4. Phase 5 — writing plan. Phase 6 — write `report/report.tex`. Phase 7 — verify.
+5. Update repo `README.md` so it reproduces the **best** pipeline (currently it
    only documents the old V10 LightGBM path → consistency risk for grading).
 
 ## Key data & decisions
