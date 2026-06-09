@@ -22,6 +22,19 @@ Last updated: 2026-06-07 (session 1)
 - `report/check_tex.py` — static LaTeX checker (passes).
 - `DEV_PROGRESS.md` — Phase 1 dev log (by feature).
 - `README.md` — REWRITTEN to reproduce the best (neural-ensemble) pipeline.
+- `Team2_Final_Presentation.pptx` — 12-slide oral-presentation deck (June 11).
+  Build: `report/presentation/build_deck.py`; QA previewer: `preview_pptx.py`.
+
+## REQUIREMENTS ALIGNMENT (vs DM_114_FinalProject brief) — all checked
+- Disaster=Drought, predict 5 wks from 91 days, metric MAE ✓; IEEE/Overleaf,
+  no format mods ✓; 5–8 pp excl refs ✓; abstract Group ID+GitHub+README ✓;
+  sections (Summary/Method/Experiments) ✓; real refs ✓; English ✓;
+  private LB only after comp ends → public-only stated ✓.
+- USER ACTION ITEMS (cannot be done from here):
+  1. Export report PDF named exactly **DM_project_Group_2.pdf** for E3.
+  2. Kaggle team Display Name MUST be **"Team 2"** (else grade 0).
+  3. Merge `report-writing` → `main` before **June 10 11:55pm** deadline.
+  4. Compile on Overleaf, confirm 5–8 pp.
 
 ## Completed
 - [x] **Phase 0 — Orientation**

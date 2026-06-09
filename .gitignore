@@ -47,3 +47,7 @@ New folder/
 .idea/
 *.swp
 .DS_Store
+
+# Presentation QA previews (regenerable)
+_preview/
+report/presentation/_preview/
