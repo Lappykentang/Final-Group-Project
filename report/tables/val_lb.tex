@@ -2,14 +2,16 @@
 % Val MAE from logs/ (n_evid.log, g_full.log, blend_w3.log, sweep4.log,
 % blend_final.log); Public MAE from kaggle_submissions.csv. "--" = not in
 % the committed logs.
-\begin{table*}[t]
+\begin{table}[!t]
 \centering
+\footnotesize
 \caption{Validation is rank-\emph{inverted} vs the leaderboard for
 shift-targeting choices (val is in-distribution, $\sim$60\% zeros; the
 test set is shifted). Negative results included for robustness.}
 \label{tab:vallb}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{lccl}
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{l c c p{2.4cm}}
 \hline
 \textbf{Model / choice} & \textbf{Val MAE} & \textbf{Public MAE} & \textbf{Verdict} \\
 \hline
@@ -21,4 +23,4 @@ Val-weighted blend & 0.2811 & 0.8203 & $<$ single 0.7955 \\
 DANN (\texttt{n\_dann}) & -- & 0.8753 & no gain \\
 \hline
 \end{tabular}
-\end{table*}
+\end{table}

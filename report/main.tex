@@ -1,0 +1,393 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{stfloats}        % lets double-column table*/figure* go bottom-of-page
+\usepackage{dblfloatfix}     % fixes double-column float placement/ordering bugs
+
+% loosen float placement so LaTeX stops hoarding floats for the end
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.7}
+            
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+
+%===========================================
+% Start your report from here.
+%===========================================
+
+
+\title{Beating the Climate Shift: An Evidential Autoregressive GRU with
+Test-Rate Calibration for Drought Severity Prediction\\
+{\footnotesize Data Mining Final Project, 2026 Spring}
+}
+
+\author{\IEEEauthorblockN{Yeftha Joshua Ezekiel}
+\and
+\IEEEauthorblockN{吳忠賢Michael Kurniawan Soegeng}
+\and
+\IEEEauthorblockN{Jefferson Christofelix}
+}
+
+\maketitle
+
+
+\begin{abstract}
+We (\textbf{Group~2}) address the Kaggle drought-severity competition: predicting
+the integer drought score ($0$--$5$) for $2{,}248$ U.S.\ regions at five future
+weekly horizons from $91$ days of daily weather, scored by macro-averaged Mean
+Absolute Error (MAE). The defining difficulty is a strong \emph{train$\rightarrow$test
+distribution shift} (training is $\sim$60\% drought-free; the test set is much
+warmer/drier with an LB-optimal zero rate of only $\sim$18--20\%). We progress
+from gradient-boosted trees (best public LB $0.8523$) to a neural
+\emph{autoregressive GRU} with a two-stage drought gate, an
+\emph{evidential (Dirichlet)} output head for shift robustness, and an explicit
+\emph{test-rate (frac\_zero) calibration} with a severity-quantile decode.
+A rank-consistent \emph{CORN} ordinal head provides a decorrelated second model,
+and an LB-weighted probability ensemble of nine members reaches our best public
+MAE of \textbf{0.7598}, clearing the strongest competition baseline
+(Baseline-3, $0.8056$; Baselines-1/2 are $0.9117/0.8623$) by a wide margin. Our
+code is available at GitHub:~\href{https://github.com/Lappykentang/Final-Group-Project}{\color{blue}https://github.com/Lappykentang/Final-Group-Project}
+(see \texttt{README.md} for run instructions).
+\end{abstract}
+
+
+\section{Project Summary}
+
+\textbf{Goal.} The competition asks us to forecast a weekly U.S.\ drought
+severity index, an integer score $s\in\{0,1,\dots,5\}$, for each of $2{,}248$
+regions at the next five weekly horizons ($+1,\dots,+5$ weeks), given only $91$
+days of recent daily weather (14 meteorological channels). Submissions are
+ranked by the macro-averaged MAE,
+\begin{equation}
+\mathrm{MAE} = \frac{1}{5}\sum_{h=1}^{5}\frac{1}{N}\sum_{i=1}^{N}
+\bigl|\hat{y}_{i,h}-y_{i,h}\bigr|,
+\label{eq:mae}
+\end{equation}
+so lower is better and each horizon is weighted equally.
+
+\textbf{High-level idea.} Two facts drive the whole method. (i) Under MAE the
+optimal point estimate is the \emph{conditional median}, so we model the full
+discrete score distribution $P(s\mid x)$ and decode its median rather than
+regressing a real number. (ii) The dominant error source is a
+\emph{distribution shift}: the test windows are sampled from warmer, drier
+months and contain far more drought than training, so a model that merely fits
+the training distribution is badly miscalibrated at test time. Our solution
+therefore couples (a) a sequence model that reads the raw 91-day window
+(an autoregressive GRU~\cite{cho2014gru} with a two-stage drought-gate
+decoder), (b) an \emph{evidential} Dirichlet head~\cite{sensoy2018evidential}
+that is robust to the shift, and (c) an explicit post-hoc recalibration of the
+predicted zero-rate to the test climate. A decorrelated CORN ordinal
+head~\cite{shi2023corn} and an LB-weighted ensemble add the final gains.
+
+\textbf{Related work.} Kaggle solutions frequently combine strong feature
+engineering with deep models tailored to the metric, e.g.\ CNNs for satellite
+imagery~\cite{iglovikov2017satellite} and WaveNet-style sequence models for
+sales forecasting~\cite{kechyn2018sales}. Our gradient-boosting baselines use
+LightGBM~\cite{ke2017lightgbm} and CatBoost~\cite{prokhorenkova2018catboost}.
+The neural model builds on GRUs~\cite{cho2014gru}, evidential deep
+learning~\cite{sensoy2018evidential}, and rank-consistent ordinal regression
+(CORN)~\cite{shi2023corn}. To target the shift we also evaluated domain-adversarial
+training (DANN)~\cite{ganin2016dann} and self-attention imputation
+(SAITS)~\cite{du2023saits}; both \emph{hurt} the leaderboard (Sec.~\ref{sec:exp})
+and were dropped---an instructive negative result.
+
+
+\section{Proposed Method}
+
+Figure~\ref{fig:framework} summarizes the pipeline. We first reuse a strong
+tabular feature pipeline (shared with our GBDT baselines so probabilities can be
+ensembled cleanly), then feed both the raw sequence and the static features to an
+autoregressive GRU with interchangeable evidential/CORN heads, and finally apply
+a test-rate calibration and an LB-weighted ensemble.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figs/framework.png}
+\caption{Proposed pipeline. The 91-day weather window (24 channels) is encoded
+by a GRU; static features, region and cluster embeddings are fused into a
+context vector that initializes an autoregressive GRU decoder emitting the five
+horizons (feeding back $\mathbb{E}[s]/5$). Each model uses an evidential
+\emph{or} a CORN head; the two are separate models on a shared backbone whose
+probabilities are averaged. A test-rate (frac\_zero) calibration with a
+severity-quantile decode produces the final submission.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Data representation}
+\textbf{Cleaning (leakage-safe).} Rows are sorted by \texttt{(region,date)},
+duplicate \texttt{(region,date)} pairs dropped, and a per-region index
+\texttt{seq\_idx} assigned (the dataset uses synthetic year numbers that
+\texttt{datetime} cannot parse). Each feature is winsorized to its
+$[0.1\%,99.9\%]$ quantiles \emph{fit on train only} and the same bounds clip the
+test set, so no test information leaks.
+
+\textbf{Static features ($\sim$347).} For every sliding window end $E$ (with
+$E \bmod 7 = 6$, matching the weekly score schedule) we build one sample with
+targets $s_{E+7},\dots,s_{E+35}$ and $\sim$347 hand-engineered features: rolling
+means/std/min/max (7/14/30/60/91~d), 30-day trend slopes, 91-day anomalies,
+precipitation sums and dry/wet-day fractions and the longest dry streak,
+calendar terms, and per-region score priors (mean/std/max/q75/q90/zero-fraction).
+
+\textbf{Sequence channels (24).} For the GRU we form a per-day channel bank:
+the 14 raw weather features, $\log(1{+}x)$ of the five right-skewed ones
+(precipitation and wind), three physics channels (vapor-pressure deficit, a
+potential-evapotranspiration proxy, water balance), and two calendar channels
+($\sin/\cos$ of day-of-year), standardized with train-only statistics.
+
+\textbf{Region clusters.} A $k$-means ($k{=}16$) over per-region drought
+signatures yields a cluster id per region, used (with a region id) as embeddings.
+
+\subsection{Autoregressive GRU with a two-stage gate}
+A GRU encoder reads the $91\times24$ window and produces a final state
+$\mathbf{h}$. We fuse it with region/cluster embeddings and an MLP over the
+static features into a context $\mathbf{c}$, which initializes a GRU-cell
+\emph{decoder}. The decoder runs five steps (one per horizon); at step $t$ it
+receives $\mathbf{c}$, a horizon embedding, and the previous step's soft score
+feedback $\mathbb{E}[s]/5$ (the autoregressive signal), and emits the horizon's
+output head.
+
+Following our GBDT findings, each horizon uses a \emph{two-stage gate}: a binary
+``is there drought?'' probability $p_d=P(s\ge 1)$ and a 5-way severity
+distribution $p_{\mathrm{sev}}(k)$, combined into the full 6-class law
+\begin{equation}
+P(s{=}0)=1-p_d,\qquad P(s{=}k)=p_d\,p_{\mathrm{sev}}(k)\ (k\ge 1).
+\label{eq:gate}
+\end{equation}
+This lets the binary stage learn the 0-vs-rest boundary cleanly without the 60\%
+zero mass swamping the severity gradient.
+
+\subsection{Evidential (Dirichlet) head}
+For a logit vector $\mathbf{z}\in\mathbb{R}^{K}$ the evidential
+head~\cite{sensoy2018evidential} sets evidence $e_k=\mathrm{softplus}(z_k)$,
+Dirichlet parameters $\alpha_k=e_k+1$, total strength $S=\sum_k\alpha_k$, mean
+class probability $p_k=\alpha_k/S$, and an epistemic uncertainty $u=K/S$. We use
+the Brier (sum-of-squares) risk
+\begin{equation}
+\mathcal{L}_{\text{edl}}=\sum_{k}(y_k-p_k)^2
++\sum_{k}\frac{p_k(1-p_k)}{S+1},
+\label{eq:edl}
+\end{equation}
+optionally adding a KL-to-uniform regularizer on the mis-evidence (coefficient
+$\lambda$). Equation~\eqref{eq:edl} is applied to both the binary and severity
+heads. Intuitively, evidence is only accumulated where the data support it, so
+under the test shift the head abstains (large $u$) instead of confidently
+extrapolating training-climate behavior---this is the single most important
+model lever (Sec.~\ref{sec:exp}). An optional second stage freezes the encoder
+and fine-tunes the heads with high-uncertainty samples up-weighted.
+
+\subsection{CORN ordinal head (decorrelated second model)}
+Drought scores are ordered, so we also train a model with a CORN
+head~\cite{shi2023corn} that is rank-consistent by construction. For the six
+classes it emits five conditional logits and forms cumulative probabilities as a
+running product of sigmoids,
+\begin{equation}
+P(s>k)=\prod_{j\le k}\sigma(z_j),\quad
+P(s{=}0)=1-P(s>0),
+\label{eq:corn}
+\end{equation}
+with $P(s{=}k)=P(s>k{-}1)-P(s>k)$ and the clean identity
+$\mathbb{E}[s]=\sum_{k}P(s>k)$ used for the autoregressive feedback. The
+encoder/decoder are identical to the evidential model, so CORN ablates cleanly
+and its errors are decorrelated from the evidential head---ideal for ensembling.
+
+\subsection{MAE-optimal decode and test-rate calibration}
+\label{sec:decode}
+Because MAE is minimized by the median, we decode the combined law by its median
+(smallest $k$ with $\sum_{j\le k}P(s{=}j)\ge\tfrac12$). Crucially, training is
+$\sim$60\% zeros but the LB-optimal test zero rate is only $\sim$18--20\%. We
+therefore calibrate to the \emph{test} climate: per horizon $h$ we pick a
+threshold $\theta_h$ on $P(s{=}0)$ so that exactly a target fraction $f$
+(e.g.\ $f{=}0.18$) of test cells remain zero, and decode the non-zero severity
+at a quantile $q$,
+\begin{equation}
+\hat{y}=\begin{cases}
+0, & P(s{=}0)\ge\theta_h,\\[2pt]
+\max\!\bigl(1,\ \arg\min_k \textstyle\sum_{j\le k}P(s{=}j)\ge q\bigr), & \text{otherwise.}
+\end{cases}
+\label{eq:caldecode}
+\end{equation}
+Setting $q{=}0.5$ recovers the plain median; $q{<}0.5$ shrinks severities toward
+milder drought. This calibration is the dominant post-hoc lever
+($\approx 0.03$--$0.05$ MAE) and is what makes the in-distribution-trained model
+score well on the shifted test set.
+
+\subsection{LB-weighted ensemble}
+Our final submission averages the cached 6-class probability tensors
+($[\,N,5,6\,]$: regions $\times$ horizons $\times$ classes) of \emph{nine}
+decorrelated members, $\bar{p}=\sum_m w_m\,p_m$, and then applies
+\eqref{eq:caldecode}. The members are \emph{seven neural variants} (weight $1$
+each)---the evidential and CORN heads with and without the long-climatology
+features, plus three encoder swaps (LSTM, TCN, Transformer, each with the CORN
+head and long features)---and \emph{two gradient-boosting families} (weight $3$
+each): \texttt{g\_main} (LightGBM$+$CatBoost) and \texttt{g\_long} (GPU CatBoost
+with the long features). This gives the weight vector
+$(1,1,1,1,1,1,1,3,3)$. The GBDT families are up-weighted because, although
+individually no stronger than the neural members, their tabular errors are the
+most decorrelated from the sequence models, and up-weighting them improved the
+LB. Because validation is in-distribution and \emph{rank-inverted} versus the
+leaderboard for shift-targeting choices (Sec.~\ref{sec:exp}), both the
+membership and the weights are tuned on the \emph{LB}, not on validation.
+Algorithm~\ref{alg:pipeline} summarizes inference.
+
+\begin{figure}[t]
+\centering
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} test windows $\{x_r\}$; trained members $\{M_m\}$; target
+zero-rate $f$; quantile $q$; LB weights $\{w_m\}$
+\FORALL{member $M_m$}
+  \STATE $p_m \leftarrow$ 6-class probs from $M_m$ (Eq.~\ref{eq:gate} or \ref{eq:corn})
+\ENDFOR
+\STATE $\bar{p} \leftarrow \sum_m w_m p_m$ \quad(per region, per horizon)
+\FOR{horizon $h=1$ to $5$}
+  \STATE $\theta_h \leftarrow$ threshold s.t.\ $\Pr[\,\bar{p}(s{=}0)\ge\theta_h\,]=f$
+  \STATE decode $\hat{y}_{\cdot,h}$ by Eq.~\eqref{eq:caldecode}; clip to $[0,5]$
+\ENDFOR
+\STATE \textbf{return} submission $\hat{y}$
+\end{algorithmic}
+\caption{Calibrated ensemble inference.}
+\label{alg:pipeline}
+\end{figure}
+
+
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Dataset and Experimental Setup}
+Table~\ref{tab:data} lists the data statistics. Training has $\approx$12.3M rows
+(2{,}248 regions $\times$ 5{,}480 days); scores appear once per 7 days
+($\sim$14.3\% of rows) and $\sim$60\% of scored rows are $0$. The test set is one
+$91$-day window per region. We construct samples with a stride of 14--28 days and
+use a \emph{gap-aware} validation split (the last windows per region, with a
+30-day buffer excluded from training) to avoid temporal leakage. Neural models
+are trained with AdamW, cosine LR schedule, dropout/weight-decay regularization,
+embedding dropout (to discourage memorizing per-region drought levels), and early
+stopping on validation MAE; final scores use the calibrated median decode of
+Eq.~\eqref{eq:caldecode}. All leaderboard numbers below are \emph{public} Kaggle
+MAE (the private leaderboard had not been released at submission time);
+validation numbers are taken from the committed training logs.
+
+\input{tables/dataset}
+
+\subsection{Baseline Descriptions}
+We use three self-defined milestone models spanning the difficulty range:
+(i) a \emph{naive} per-(region,month) median (no learning); (ii) a
+\emph{LightGBM L1 regression} on the static features (V1); and (iii) a strong
+\emph{two-family GBDT} two-stage classifier (V10: LightGBM~\cite{ke2017lightgbm}
+$+$ CatBoost~\cite{prokhorenkova2018catboost}), which is also the source of the
+shared feature pipeline and an ensemble member. These internal reference points
+are distinct from the competition's three provided baselines (Baseline-1/2/3 at
+$0.9117/0.8623/0.8056$, listed in Table~\ref{tab:main}), whose values set the
+grading tiers; clearing the strongest, Baseline-3, is the target. Our own
+milestones establish that the gains of the neural method are real and not an
+artifact of feature engineering alone.
+
+\subsection{Experimental Results}
+
+\textbf{Kaggle performance (current vs.\ past).}
+Figure~\ref{fig:traj} and Table~\ref{tab:main} trace the public LB across the
+project (the neural breakdown is detailed in Table~\ref{tab:ablation}). The
+naive baseline scores $1.0415$; L1 regression plateaus at the
+$\sim$0.90 floor (the conditional-median trap); switching to a
+classification$+$median objective (V6) breaks through to $0.8858$; the two-stage
+gate (V9) reaches $0.8671$; and two-family GBDT diversity (V10) reaches $0.8523$,
+which clears competition Baseline-2 ($0.8623$) but is still short of the
+strongest baseline, Baseline-3 ($0.8056$). Only the neural era clears
+Baseline-3: the evidential AR-GRU reaches $0.7955$ and the LB-weighted
+mega-ensemble reaches our best \textbf{0.7598}, beating all three competition
+baselines---a $0.093$ absolute MAE improvement over the best GBDT ($0.8523$) and
+$0.282$ over the naive baseline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/lb_trajectory.pdf}
+\caption{Public leaderboard MAE across the project (lower is better). Blue:
+gradient-boosting era; red: neural era. The dashed line marks competition
+Baseline-2; all three competition baselines ($0.9117/0.8623/0.8056$) are listed
+in Table~\ref{tab:main}. The large drop comes from the neural evidential model
+and the test-rate calibration; the final gain comes from the LB-weighted
+ensemble.}
+\label{fig:traj}
+\end{figure*}
+
+\input{tables/main_results}
+
+\textbf{Ablation: isolating each lever.}
+Table~\ref{tab:ablation} adds one component at a time, each isolated by a clean
+A/B at fixed calibration. The clearest control is the head swap: with the same
+backbone but the per-region embedding removed, a plain softmax head
+(\texttt{n\_nore}) scores only $0.8456$---barely better than GBDT---whereas
+swapping in the \emph{evidential} head (\texttt{n\_evid}) at the same calibration
+jumps to $0.8033$. Test-rate calibration then moves $0.8033\!\to\!0.7955$ (and
+\emph{saturates} by $f{=}0.18$). The CORN model alone is comparable
+($0.7982$), but because its errors are decorrelated, the evidential$+$CORN
+ensemble improves to $0.7809$ and the mega-ensemble to $0.7598$.
+
+\input{tables/ablation}
+
+\textbf{Case study: validation is rank-inverted vs.\ the LB.}
+Table~\ref{tab:vallb} documents the project's central methodological finding.
+Because the gap-aware validation set is \emph{in-distribution} ($\sim$60\% zeros)
+while the test set is shifted, the val$\leftrightarrow$LB ranking \emph{inverts}
+for any shift-targeting choice. The SAITS imputation model~\cite{du2023saits}
+gives the \emph{best} validation MAE we ever saw ($0.2575$) yet the \emph{worst}
+LB ($0.8802$): its reconstruction feature is calibrated to train normality and
+flags everything in the warmer test as anomalous. Conversely the evidential model
+has a near-worst validation ($0.2946$) but the best single LB ($0.7955$). A
+val-weighted blend ($0.8203$) is therefore \emph{worse} than the lone evidential
+model, because val-weighting starves the shift-robust member. We accordingly
+select shift-targeting choices by the LB and use validation only as a guardrail.
+
+\input{tables/val_lb}
+
+\textbf{Parameter analysis: the calibration target $f$.}
+The frac\_zero target is the single most influential hyper-parameter at decode
+time. For the evidential model, $f{=}0.22\!\to\!0.20\!\to\!0.18$ gives
+$0.8033\!\to\!0.7955\!\to\!0.7955$: the curve bottoms out around $f\!\in\![0.18,0.20]$,
+matching the data fact that the test climate wants $\sim$18--20\% zeros, and
+lowering it further no longer helps. The severity quantile $q$ behaves similarly:
+$q\!\approx\!0.30$--$0.35$ (mild shrinkage) is best on the shifted test, while
+$q{=}0.5$ (plain median) is slightly worse. Both confirm that calibration to the
+\emph{test} rate---not the training rate---is what unlocks the score.
+
+\textbf{What did not help (robustness).}
+Beyond SAITS, several plausible ideas were falsified by clean A/Bs and are
+omitted from the final model: class-weighting (broke the calibration that was
+already good), XGBoost as a third boosting family (too correlated with LightGBM),
+static-feature redundancy pruning (no overfitting delay), the evidential
+KL-uncertainty dial (LB-neutral, $0.7957$), and domain-adversarial
+training~\cite{ganin2016dann} (\texttt{n\_dann}, $0.8753$---worse, as the test
+windows are unlabeled and the adversary degraded useful features). Reporting
+these keeps the comparison honest and shows the final design is the result of
+disciplined elimination rather than a lucky pick.
+
+\subsection{Summary}
+The combination of an MAE-optimal classification objective, an autoregressive
+GRU with a two-stage gate, an evidential head for shift robustness, an explicit
+test-rate calibration, and an LB-weighted ensemble of decorrelated heads takes us
+from a $1.0415$ naive baseline to a best public MAE of \textbf{0.7598}---clearing
+the strongest competition baseline (Baseline-3, $0.8056$)---a result that is
+fully reproducible from the committed code and the documented commands in
+\texttt{README.md}.
+
+
+%===========================================
+% Reference
+%===========================================
+
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+\end{document}

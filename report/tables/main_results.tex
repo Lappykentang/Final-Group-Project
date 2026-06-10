@@ -1,16 +1,24 @@
 % Main leaderboard results. Every Public MAE is the best (lowest) score among the
-% matching submissions in kaggle_submissions.csv. Baseline-2 (0.8623) is the
-% competition-provided baseline recorded in the repo (WORKFLOW.md), not our run.
+% matching submissions in kaggle_submissions.csv. The three competition-provided
+% baselines (Baseline-1/2/3 = 0.9117/0.8623/0.8056) are recorded in the repo
+% (WORKFLOW.md); they set the grading tiers and are NOT our runs.
 \begin{table}[t]
 \centering
 \caption{Main results: best public leaderboard MAE per milestone
 (lower is better). Each value is the lowest score among the matching
-Kaggle submissions. Baseline-2 (competition-provided) $=0.8623$.}
+Kaggle submissions. The top block lists the three competition-provided
+baselines (grading thresholds); our mega-ensemble clears the strongest,
+Baseline-3 ($0.8056$).}
 \label{tab:main}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{llc}
 \hline
 \textbf{Method} & \textbf{Key idea} & \textbf{Public MAE} \\
+\hline
+\multicolumn{3}{l}{\emph{Competition baselines (grading thresholds)}} \\
+\quad Baseline-1 & provided & 0.9117 \\
+\quad Baseline-2 & provided & 0.8623 \\
+\quad Baseline-3 & provided (strongest) & 0.8056 \\
 \hline
 Naive median & per region/month & 1.0415 \\
 V1 LightGBM & L1 regression & 0.9040 \\
