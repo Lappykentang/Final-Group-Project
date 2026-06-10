@@ -22,6 +22,6 @@ def small_load(path, has_score):
 main.load_csv = small_load
 main.TRAIN_STRIDE = 56  # fewer samples for faster test
 main.LGB_ROUNDS = 200
-main.OUT_PATH = main.HERE / 'submission_smoke.csv'
+main.OUT_PATH = main.SUBMIT_DIR / 'submission_smoke.csv'
 
 main.main()

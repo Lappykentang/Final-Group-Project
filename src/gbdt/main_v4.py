@@ -54,10 +54,10 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 SEED = 42
 np.random.seed(SEED)
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 DATA_DIR = HERE / "data"
-OUT_PATH = HERE / "submission.csv"
+OUT_PATH = SUBMIT_DIR / "submission.csv"
 
 FEAT_COLS = ["prec", "surf_pre", "humidity", "tmp", "dp_tmp", "wb_tmp",
              "tmp_max", "tmp_min", "tmp_range", "surf_tmp",

@@ -35,7 +35,7 @@ from src.gbdt import main_v10 as g           # proven load/clean/FE/GBDT helpers
 from src.neural import v12_data as vd
 from src.neural import v12_models as vm
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 
 
@@ -356,11 +356,11 @@ def main():
     pred_med = np.clip(np.stack([vm.proba_to_median(test_p[:, t]) for t in range(n_h)], 1), 0, 5)
     pred_mean = np.clip(np.stack([vm.proba_to_mean(test_p[:, t]) for t in range(n_h)], 1), 0, 5)
 
-    out_med = HERE / f"submission_{args.out_tag}_median.csv"
-    out_mean = HERE / f"submission_{args.out_tag}_mean.csv"
+    out_med = SUBMIT_DIR / f"submission_{args.out_tag}_median.csv"
+    out_mean = SUBMIT_DIR / f"submission_{args.out_tag}_mean.csv"
     g.write_submission(pred_med, test_regions, sample_sub, out_med)
     g.write_submission(pred_mean, test_regions, sample_sub, out_mean)
-    shutil.copyfile(out_med, HERE / "submission.csv")
+    shutil.copyfile(out_med, SUBMIT_DIR / "submission.csv")
     print(f"[V12] done in {(time.time()-t_all)/60:.1f} min -> {out_med.name}")
 
 

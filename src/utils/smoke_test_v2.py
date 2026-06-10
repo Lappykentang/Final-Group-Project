@@ -20,6 +20,6 @@ M.load_csv = small_load
 M.TRAIN_STRIDE = 56
 M.LGB_ROUNDS = 400
 M.LGB_EARLY_STOPPING = 50
-M.OUT_PATH = M.HERE / 'submission_smoke_v2.csv'
+M.OUT_PATH = M.SUBMIT_DIR / 'submission_smoke_v2.csv'
 
 M.main()

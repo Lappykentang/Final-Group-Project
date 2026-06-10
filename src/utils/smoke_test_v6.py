@@ -15,8 +15,8 @@ M.load_csv = small_load
 M.TRAIN_STRIDE = 56
 M.LGB_ROUNDS = 200
 M.LGB_EARLY_STOPPING = 50
-M.OUT_PATH_MEAN = M.HERE / 'submission_smoke_v6_mean.csv'
-M.OUT_PATH_MEDIAN = M.HERE / 'submission_smoke_v6_median.csv'
-M.OUT_PATH_DEFAULT = M.HERE / 'submission_smoke_v6.csv'
+M.OUT_PATH_MEAN = M.SUBMIT_DIR / 'submission_smoke_v6_mean.csv'
+M.OUT_PATH_MEDIAN = M.SUBMIT_DIR / 'submission_smoke_v6_median.csv'
+M.OUT_PATH_DEFAULT = M.SUBMIT_DIR / 'submission_smoke_v6.csv'
 
 M.main()

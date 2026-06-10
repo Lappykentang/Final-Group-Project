@@ -16,7 +16,7 @@ drought-free, but the test set is warmer/drier with an LB-optimal zero rate of o
 ~18–20%. The whole method is built around that fact (median-decoded classification,
 an evidential head for shift robustness, and an explicit test-rate calibration).
 
-**Read next:** the final report in [`report/report.tex`](report/report.tex), then
+**Read next:** the final report in [`report/main.tex`](report/main.tex), then
 the feature-by-feature story in [`docs/DEV_PROGRESS.md`](docs/DEV_PROGRESS.md) and
 the neural-era deep dive in [`docs/V12_FINDINGS.md`](docs/V12_FINDINGS.md).
 
@@ -67,10 +67,13 @@ confirm your environment works before downloading the real data or starting a lo
 run:
 
 ```bash
-python -m src.neural.v12_synth                      # writes ./data_synth_smoke/
+python -m src.neural.v12_synth --smoke              # writes ./data_synth_smoke/ (80 regions)
 python -m src.neural.main_v12 --smoke --neural-only --device cpu \
     --epochs 1 --head evidential --evid-calib --out-tag smoke
 ```
+
+(`--smoke` makes the tiny 80-region set that `main_v12 --smoke` reads; the bare
+`python -m src.neural.v12_synth` instead writes the full 2,248-region `./data_synth/`.)
 
 It should finish in well under a minute and print `[cache] saved proba to …/v12_cache`.
 
@@ -90,7 +93,7 @@ python -m src.gbdt.main          # V1: LightGBM L1 regression (LB 0.9040)
 python -m src.gbdt.main_v10      # V10: two-stage LightGBM + CatBoost ensemble (LB 0.8523)
 ```
 
-Each writes `submission_*.csv` to the repo root. V6→V10 use a multiclass +
+Each writes `submission_*.csv` to the `submissions/` folder. V6→V10 use a multiclass +
 median-decode objective and a binary-drought × severity two-stage gate; see
 [`docs/DEV_PROGRESS.md`](docs/DEV_PROGRESS.md) for the version-by-version history.
 
@@ -130,9 +133,10 @@ the severity decode quantile (q < 0.5 = milder). The blend is weighted by **LB,
 not validation** — validation is in-distribution and *rank-inverted* vs the
 leaderboard for shift-targeting choices (see [`docs/V12_FINDINGS.md`](docs/V12_FINDINGS.md)).
 
-> **Already have cached probabilities?** If `./v12_cache/` is populated (e.g. from a
-> previous run), skip training and go straight to the calibration/ensemble steps in
-> (b)/(c) — they run in seconds.
+> **Already have cached probabilities?** For any tag already in `./v12_cache/` (e.g.
+> from a previous run), skip its training step and run the calibration/ensemble steps
+> in (b)/(c) directly — they finish in seconds. Tags you have not trained yet (e.g.
+> `n_corn_long` in (c)) must be produced by their training command first.
 
 ---
 
@@ -152,11 +156,13 @@ leaderboard for shift-targeting choices (see [`docs/V12_FINDINGS.md`](docs/V12_F
 ├── logs/                      # training logs kept as the audit trail
 ├── legacy/                    # historical / superseded material (see legacy/README.md)
 ├── requirements.txt
+├── submissions/               # all generated submission_*.csv land here (git-ignored)
 └── data/                      # train.csv, test.csv, sample_submission.csv (you provide)
 ```
 
-Generated artifacts (`data/`, `v12_cache/`, `submission_*.csv`, `data_synth_smoke/`)
-are git-ignored and always live at the repo root.
+Generated artifacts are git-ignored: `data/`, `v12_cache/`, and `data_synth_smoke/`
+live at the repo root, while every `submission_*.csv` is written to `submissions/`
+(the single `SUBMIT_DIR` anchor in [`src/_paths.py`](src/_paths.py)).
 
 ---
 

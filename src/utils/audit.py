@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 DATA = HERE / "data"
 
@@ -111,7 +111,7 @@ print("\nThese tell us the FLOOR for each baseline if test ≈ train.")
 print("\n" + "=" * 70)
 print("STEP 6 — submission format check")
 print("=" * 70)
-sub = pd.read_csv(HERE / "submission.csv", dtype={"region_id": "string"})
+sub = pd.read_csv(SUBMIT_DIR / "submission.csv", dtype={"region_id": "string"})
 print(f"submission shape: {sub.shape}")
 print(f"submission cols:  {list(sub.columns)}")
 print(f"sample      cols: {list(sample.columns)}")

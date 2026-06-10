@@ -64,12 +64,12 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 SEEDS = [7, 42, 123]   # 3-seed ensemble
 NUM_CLASS = 6
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 DATA_DIR = HERE / "data"
-OUT_PATH_MEAN = HERE / "submission_v8_mean.csv"
-OUT_PATH_MEDIAN = HERE / "submission_v8_median.csv"
-OUT_PATH_DEFAULT = HERE / "submission.csv"
+OUT_PATH_MEAN = SUBMIT_DIR / "submission_v8_mean.csv"
+OUT_PATH_MEDIAN = SUBMIT_DIR / "submission_v8_median.csv"
+OUT_PATH_DEFAULT = SUBMIT_DIR / "submission.csv"
 
 FEAT_COLS = ["prec", "surf_pre", "humidity", "tmp", "dp_tmp", "wb_tmp",
              "tmp_max", "tmp_min", "tmp_range", "surf_tmp",

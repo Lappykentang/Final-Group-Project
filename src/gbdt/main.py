@@ -64,10 +64,10 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 SEED = 42
 np.random.seed(SEED)
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 DATA_DIR = HERE / "data"
-OUT_PATH = HERE / "submission.csv"
+OUT_PATH = SUBMIT_DIR / "submission.csv"
 
 # Weather feature columns (in train and test).
 FEAT_COLS = [

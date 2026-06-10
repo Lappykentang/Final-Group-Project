@@ -4,9 +4,12 @@
 data/
 
 # =========================================================================
-# Generated submission CSVs (re-created by running main_v*.py scripts)
-# Run logs are KEPT in git for the audit trail.
+# Generated submission CSVs (re-created by running main_v*.py scripts).
+# All submissions are now written to the submissions/ folder (src/_paths.py
+# SUBMIT_DIR); the bare patterns are kept for backward compatibility with any
+# stray files left at the repo root. Run logs are KEPT in git for the audit trail.
 # =========================================================================
+submissions/
 submission*.csv
 
 # Intermediate experimental outputs (regenerable, large quantity, low value)

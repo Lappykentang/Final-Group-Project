@@ -13,7 +13,7 @@ from src.neural import v12_models as vm
 from src.neural.v12_calibrate import decode_zero_threshold, theta_for_fraczero
 
 from src._paths import CACHE_DIR as CACHE
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 
 
@@ -43,7 +43,7 @@ def main():
         pred = np.clip(np.stack([decode_zero_threshold(test[:, t], thetas[t])
                                  for t in range(5)], 1), 0, 5)
         got = float(np.mean([(pred[:, t] == 0).mean() for t in range(5)]))
-        out = HERE / f"submission_{args.tag}_fz{int(fz*100)}_median.csv"
+        out = SUBMIT_DIR / f"submission_{args.tag}_fz{int(fz*100)}_median.csv"
         g.write_submission(pred, list(test_regions), sample_sub, out)
         print(f"[one] fz~{fz:.2f} -> test_fz={got:.3f}  wrote {out.name}")
 
