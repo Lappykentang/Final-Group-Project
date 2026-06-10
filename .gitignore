@@ -29,6 +29,7 @@ catboost_info/
 # =========================================================================
 v12_cache/
 data_synth_smoke/
+data_synth/
 _paper_text.txt
 /sweep.log
 /sweep2.log
