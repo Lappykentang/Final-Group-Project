@@ -28,7 +28,7 @@ from src.gbdt import main_v10 as g
 from src.neural import v12_models as vm
 from src.neural.v12_blend import discover_sources, load_source, macro_mae, CACHE
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 
 
@@ -73,7 +73,7 @@ def write(test_p, thetas, test_regions, sample_sub, tag):
     pred = np.clip(np.stack([decode_zero_threshold(test_p[:, t], thetas[t])
                              for t in range(5)], 1), 0, 5)
     g.write_submission(pred, list(test_regions), sample_sub,
-                       HERE / f"submission_{tag}_median.csv")
+                       SUBMIT_DIR / f"submission_{tag}_median.csv")
 
 
 def main():

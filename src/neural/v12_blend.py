@@ -22,7 +22,7 @@ import numpy as np
 from src.gbdt import main_v10 as g
 from src.neural import v12_models as vm
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
 CACHE = HERE / "v12_cache"
 
@@ -111,9 +111,9 @@ def main():
     pred_mean = np.clip(np.stack([vm.proba_to_mean(test_p[:, t]) for t in range(5)], 1), 0, 5)
     sample_sub = Path(args.data_dir) / "sample_submission.csv"
     g.write_submission(pred_med, list(test_regions), sample_sub,
-                       HERE / f"submission_{args.out_tag}_median.csv")
+                       SUBMIT_DIR / f"submission_{args.out_tag}_median.csv")
     g.write_submission(pred_mean, list(test_regions), sample_sub,
-                       HERE / f"submission_{args.out_tag}_mean.csv")
+                       SUBMIT_DIR / f"submission_{args.out_tag}_mean.csv")
     print(f"[blend] wrote submission_{args.out_tag}_median.csv")
 
 

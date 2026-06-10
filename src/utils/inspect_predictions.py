@@ -5,9 +5,9 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-from src._paths import REPO_ROOT
+from src._paths import REPO_ROOT, SUBMIT_DIR
 HERE = REPO_ROOT
-sub = pd.read_csv(HERE / "submission.csv", dtype={"region_id": "string"})
+sub = pd.read_csv(SUBMIT_DIR / "submission.csv", dtype={"region_id": "string"})
 sample = pd.read_csv(HERE / "data" / "sample_submission.csv", dtype={"region_id": "string"})
 
 print("=== Format check ===")
